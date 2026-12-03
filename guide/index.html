@@ -1,0 +1,81 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WikiPet kit: assembly and instruction guide</title>
+<style>
+ :root { --bg:#f4efe6; --ink:#2b2b33; --dim:#8a8794; --nav:#3b3a4a; --hi:#ffd166; --link:#1f5fa8; }
+ body { margin:0; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; background:var(--bg); color:var(--ink); line-height:1.5 }
+ .topnav { background:var(--nav); padding:8px 20px; font-size:14px } .topnav a { color:#f4efe6; text-decoration:none; margin-right:14px; opacity:.75 } .topnav a.on, .topnav a:hover { opacity:1; border-bottom:2px solid var(--hi) }
+ main { max-width: 820px; margin: 0 auto; padding: 20px } a { color: var(--link) } code, pre { background:#fff; border-radius:4px; padding:1px 4px } pre { padding:10px; overflow:auto }
+ table { border-collapse: collapse; margin: 10px 0 } th, td { border:1px solid #d9c1a6; padding:6px 8px; text-align:left; vertical-align:top; font-size:14px } th { background:#e8d5c0 }
+ h1 { font-size:26px } h2 { font-size:20px; margin-top:28px } h3 { font-size:16px }
+</style></head><body>
+<nav class="topnav"><a href="../">Loader</a><a href="../emulator/">Emulator</a><a href="./" class="on">Guide</a></nav>
+<main><h1>WikiPet kit: assembly and instruction guide</h1>
+<p>WikiPet is a pocket pet that eats Wikipedia. It holds packs of Simple English Wikipedia articles in its own memory, with no internet. You feed it by reading. Every article you finish gives it food and, over time, unlocks decorations for its room: a moon crystal after three space articles, a cauldron after twenty-five science articles, and so on. New article packs go on over USB from the WikiPet web page.</p>
+<p>This guide covers the kit (carrier v1), the build, first start, and daily use.</p>
+<h2>1. What is in the bag</h2>
+<table><tr><th>#</th><th>Part</th><th>Qty</th><th>Notes</th></tr><tr><td>1</td><td>WikiPet carrier PCB (egg shaped, green)</td><td>1</td><td>Small parts on the back are already soldered.</td></tr><tr><td>2</td><td>Seeed XIAO ESP32C3</td><td>1</td><td>The computer. Comes with two 7-pin headers.</td></tr><tr><td>3</td><td>1.69" colour display module, 8-pin header</td><td>1</td><td>Handle by the edges. The glass scratches.</td></tr><tr><td>4</td><td>6 mm tactile switch</td><td>6</td><td>Four for the D-pad, two for A and B.</td></tr><tr><td>5</td><td>Slide switch</td><td>1</td><td>Power.</td></tr><tr><td>6</td><td>503035 LiPo battery with JST-PH plug</td><td>1</td><td>500 mAh. Never puncture, never solder to it directly.</td></tr><tr><td>7</td><td>Printed shell (front, back) and button caps</td><td>1 set</td><td></td></tr><tr><td>8</td><td>M2 x 6 mm screws</td><td>4</td><td></td></tr><tr><td>9</td><td>Short wire, 15 mm</td><td>1</td><td>For the battery pad on the XIAO.</td></tr><tr><td>10</td><td>Foam tape, 30 x 35 mm</td><td>1</td><td>Goes under the battery.</td></tr><tr><td>11</td><td>Split ring</td><td>1</td><td>Keychain.</td></tr></table>
+<p>Tools at the bench: soldering iron (about 330 C), solder, flush cutters, small Phillips screwdriver, tape or blu-tack to hold parts, a USB-C data cable.</p>
+<h2>2. Solder the through-hole parts (about 45 minutes)</h2>
+<p>Work on the <b>front</b> of the board (the side with the big empty rectangle and the six button outlines). Parts go in from the front; you solder on the back.</p>
+<h3>2.1 Buttons (15 min)</h3>
+<ol>
+<li>Push the six tactile switches into the outlines marked UP, DOWN, LEFT, RIGHT, A, B. The legs only fit one way: the flat sides of the switch body line up with the drawn square.</li>
+<li>Tape them down, flip the board, solder all 24 legs.</li>
+<li>Trim the legs flush. This matters: the battery sits on top of them later.</li>
+</ol>
+<h3>2.2 Display (15 min)</h3>
+<ol>
+<li>Find the 8 holes in a row just below the big rectangle. Pin 1 (square pad, marked GND) is on the left.</li>
+<li>Push the display module's 8-pin header through from the front so the glass faces you and the module sits inside the drawn rectangle. The header's black plastic spacer rests on the board and sets the gap.</li>
+<li>Check the pin order printed on the display module: <b>GND VCC SCL SDA RES DC CS BLK</b>. That matches the board. If your module reads <b>... DC BLK CS</b> (last two swapped), stop and tell the instructor: two solder jumpers on the back (JP1, JP2) fix it.</li>
+<li>Solder the 8 pins on the back. Trim flush.</li>
+</ol>
+<h3>2.3 Power switch (5 min)</h3>
+<p>Push the slide switch into the SW1 outline on the <b>back</b> of the board, near the right edge, lever pointing away from the board. Solder its three pins on the front side, trim.</p>
+<h3>2.4 XIAO (10 min)</h3>
+<ol>
+<li>On the XIAO's underside find the two small square pads marked <b>BAT+</b> and <b>BAT-</b>. Solder one end of the short wire to <b>BAT+</b>. (BAT- is not used; ground goes through the header.)</li>
+<li>Put the two 7-pin headers into the XIAO (long pins down) and solder them on the top of the XIAO.</li>
+<li>The carrier has the matching 2x7 holes on the back, inside the XIAO outline, with the USB-C end toward the board's right edge. Push the XIAO in, USB-C pointing out to the edge, and solder all 14 pins on the front.</li>
+<li>Solder the free end of the short wire to the pad marked <b>BAT+</b> on the carrier, just left of the XIAO.</li>
+</ol>
+<p>Slim option (instructor only): instead of headers, the XIAO can be soldered flat by its castellated edge pads onto the stretched pads. The device gets about 2 mm thinner. Do the BAT+ wire first either way.</p>
+<h3>2.5 Battery (5 min)</h3>
+<ol>
+<li>Stick the foam tape in the rectangle marked <b>LIPO 503035 HERE</b> on the back.</li>
+<li>Plug the battery into the white JST connector. Red wire toward the <b>+</b> mark. If the plug does not go in, the polarity is reversed: do not force it, ask.</li>
+<li>Lay the battery on the foam with its wires toward the connector.</li>
+</ol>
+<h2>3. First power-up (10 minutes)</h2>
+<ol>
+<li>Slide the power switch to <b>ON</b> (toward the arrow). Nothing happens yet if the XIAO is blank. That is normal.</li>
+<li>Plug the USB-C cable into the XIAO and your computer. Open the WikiPet page in Chrome and click <b>Install firmware</b>. (If the pet does not show up, unplug, hold <b>B</b>, plug in while holding, release.)</li>
+<li>When it restarts you see the <b>WikiPet</b> boot screen. Press <b>A</b>.</li>
+<li>Hatch your pet: up/down pick a row, left/right change it. <b>Kind</b> is the species (Slime, Ghost, Mage, Moth), <b>Colour</b> depends on the kind, <b>Name</b> is from a short list. <b>A</b> hatches.</li>
+<li>Back on the web page click <b>Connect WikiPet</b> and install the <b>Core pack</b>. The page also sets the pet's clock.</li>
+<li>Unplug. The pet is alive.</li>
+</ol>
+<p>If the screen stays dark: check the slide switch, then that the display header is in the right holes, then the JP1/JP2 note above.</p>
+<h2>4. Using WikiPet</h2>
+<table><tr><th>Button</th><th>In the room</th><th>In a list</th><th>While reading</th></tr><tr><td>UP</td><td>open the library</td><td>move up</td><td>scroll up</td></tr><tr><td>DOWN</td><td>open the closet</td><td>move down</td><td>scroll down; past the end, step through Related</td></tr><tr><td>LEFT / RIGHT</td><td></td><td>jump 8 rows</td><td></td></tr><tr><td>A</td><td>talk to the pet</td><td>select</td><td>open the highlighted related article</td></tr><tr><td>B</td><td>menu</td><td>back</td><td>back</td></tr></table>
+<ul>
+<li><b>Food bar</b> (top right, five squares). Each finished article is +2. The pet loses one point every three hours. At two or below it looks sad and asks for an article. It never dies; it just sulks.</li>
+<li><b>Pick for me</b> (first item in the menu) is the easiest way to read: the pet picks an unread article linked from the last one you read, and when those run out it moves to the topic you have read least. The toast says why it chose that one.</li>
+<li><b>A read counts</b> when you have had the article open for 45 seconds or scrolled 60 % of it. Each article counts once. 15 reads a day count toward decorations; reads after that still feed the pet.</li>
+<li><b>Decorations</b>: 18 topics (space, animals, plants, earth, science, math, technology, tools, transport, geography, history, people, arts, music, stories, food, body, games). 3, 10 and 25 reads in a topic unlock its three items. New items auto-place in an empty slot; the <b>Closet</b> lets you swap what is shown in each slot and on the pet.</li>
+<li><b>Search</b>: pick letters with the D-pad, <b>A</b> adds a letter, <b>B</b> deletes. Press DOWN past the last row to reach results.</li>
+<li><b>Sleep</b>: 90 seconds idle and it sleeps. DOWN, LEFT or RIGHT wakes it.</li>
+<li><b>Charging</b>: plug in USB-C with the switch <b>ON</b> (the charger is on the XIAO and sits behind the switch). The XIAO ESP32C3 has no charge light; the loader page shows the battery voltage. From empty, charging takes about two hours at the XIAO's rate.</li>
+<li><b>New packs</b>: plug in, open the WikiPet page, Connect, Install. When flash is full, remove a pack first. The Core pack is meant to stay.</li>
+</ul>
+<h2>5. Shell (10 minutes)</h2>
+<ol>
+<li>Put the button caps on the switches (the cross cap over the four D-pad switches, the two round caps on A and B).</li>
+<li>Lower the front shell over the board so the window frames the glass and the caps poke through.</li>
+<li>Put the back shell on. Its USB-C notch goes on the right, the slide switch pokes through the slot.</li>
+<li>Four M2 screws from the back. Snug, not tight; the bosses are plastic.</li>
+<li>Split ring through the loop on top.</li>
+</ol>
+<h2>6. Troubleshooting</h2>
+<table><tr><th>Symptom</th><th>Check</th></tr><tr><td>Dark screen, no boot</td><td>Slide switch ON? Battery plugged in? Try USB power.</td></tr><tr><td>Boot screen but garbled colours or offset</td><td>Display pin order (JP1/JP2). Instructor: try <code>TFT_RGB_ORDER</code> in <code>platformio.ini</code>.</td></tr><tr><td>Buttons do nothing</td><td>Solder joints on the switch legs; look for a leg not through its hole.</td></tr><tr><td>UP works strangely</td><td>UP shares its pin with the battery monitor; R3/R4 on the back must be fitted.</td></tr><tr><td>"No packs"</td><td>Install the Core pack from the web page.</td></tr><tr><td>Pet forgot everything</td><td>State is saved on every change; if the flash was erased by a firmware reflash, hatch again. The loader's <b>Reset pet</b> does this on purpose.</td></tr><tr><td>Computer does not see the pet</td><td>Data cable, Chrome, and the <b>B</b> trick for bootloader mode.</td></tr></table>
+<h2>7. Safety</h2>
+<p>The battery is a lithium cell. Keep it away from the soldering iron, do not bend or puncture it, and unplug it before any rework on the board. The cell has its own protection circuit and the XIAO charges it at a gentle rate, but a swollen or hot battery is a stop-everything moment.</p></main></body></html>

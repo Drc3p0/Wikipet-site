@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WikiPet emulator</title>
+<style>
+  @font-face { font-family: "VT323"; src: url("fonts/vt323-latin-400-normal.woff2") format("woff2"); font-display: block; }
+  :root { --shell: #e9c46a; --shell2: #d4a93f; --ink: #2b2b33; --bg: #1d1c24; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: #e8e6ef; font: 15px/1.45 system-ui, -apple-system, Segoe UI, sans-serif; }
+  .wrap { display: flex; gap: 28px; justify-content: center; align-items: flex-start; padding: 24px 16px; flex-wrap: wrap; }
+  .device { position: relative; width: 560px; height: 820px; background: radial-gradient(circle at 40% 30%, #f6d98a, var(--shell) 55%, var(--shell2)); border-radius: 280px 280px 300px 300px / 300px 300px 360px 360px; box-shadow: 0 30px 60px rgba(0,0,0,.5), inset 0 -18px 30px rgba(0,0,0,.18), inset 0 10px 24px rgba(255,255,255,.35); }
+  .ring { position: absolute; top: -26px; left: 50%; width: 60px; height: 60px; margin-left: -30px; border: 10px solid #aaa; border-radius: 50%; background: transparent; z-index: 0; }
+  .bezel { position: absolute; left: 40px; top: 90px; width: 480px; height: 560px; background: #2a2a33; border-radius: 28px; padding: 0; box-shadow: inset 0 4px 12px rgba(0,0,0,.6); }
+  canvas#lcd { position: absolute; left: 0; top: 0; width: 480px; height: 560px; border-radius: 28px; image-rendering: pixelated; }
+  .corner { position: absolute; width: 28px; height: 28px; background: #2a2a33; }
+  .btn { position: absolute; width: 56px; height: 56px; border-radius: 50%; border: none; background: #3a3542; color: #f4efe6; font: 700 18px system-ui; box-shadow: 0 6px 0 #1f1b26, 0 8px 14px rgba(0,0,0,.4); cursor: pointer; touch-action: none; user-select: none; }
+  .btn.down, .btn:active { transform: translateY(5px); box-shadow: 0 1px 0 #1f1b26; }
+  .dpad { position: absolute; left: 80px; top: 668px; width: 150px; height: 150px; }
+  .dpad .btn { width: 48px; height: 48px; border-radius: 8px; }
+  .dpad .u { left: 51px; top: 0; } .dpad .d { left: 51px; top: 102px; } .dpad .l { left: 0; top: 51px; } .dpad .r { left: 102px; top: 51px; }
+  .dpad .c { left: 51px; top: 51px; background: #2f2a37; box-shadow: none; cursor: default; }
+  .ab { position: absolute; left: 350px; top: 690px; }
+  .ab .a { left: 70px; top: 0; background: #d64545; } .ab .b { left: 0; top: 50px; background: #3b7dd8; }
+  .brand { position: absolute; left: 0; right: 0; top: 56px; text-align: center; color: #6b5316; font: 700 16px/1 system-ui; letter-spacing: .25em; }
+  .side { width: 320px; max-width: 100%; }
+  .side h1 { font-size: 20px; margin: 0 0 8px; }
+  .side p { margin: 8px 0; color: #c9c6d3; }
+  .side kbd { background: #33303d; border-radius: 4px; padding: 1px 6px; font: 13px ui-monospace, monospace; }
+  #panel { background: #2a2833; border-radius: 10px; padding: 12px; font: 13px/1.5 ui-monospace, monospace; margin-top: 12px; white-space: normal; }
+  .tools { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+  .tools label, .tools button { background: #33303d; border: 1px solid #47435a; color: #e8e6ef; border-radius: 8px; padding: 8px 10px; font: 14px system-ui; cursor: pointer; }
+  .tools input[type=file] { display: none; }
+  .tools input[type=checkbox] { vertical-align: middle; }
+  small { color: #8f8ba0; }
+  .tuning { margin-top: 10px; font-size: 13px; }
+  .tuning summary { cursor: pointer; font-weight: 600; }
+  .tune { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 4px 0; }
+  .tune input[type=number] { width: 72px; }
+  .tunebtns { display: flex; gap: 8px; margin: 8px 0; }
+  #tune-out { font-size: 11px; white-space: pre-wrap; }
+  .topnav { background:#3b3a4a; padding:8px 20px; font: 14px ui-monospace, Menlo, monospace } .topnav a { color:#f4efe6; text-decoration:none; margin-right:14px; opacity:.75 } .topnav a.on, .topnav a:hover { opacity:1; border-bottom:2px solid #ffd166 }
+</style>
+</head>
+<body>
+<nav class="topnav"><a href="../">Loader</a><a href="./" class="on">Emulator</a><a href="../guide/">Guide</a></nav>
+<div class="wrap">
+  <div class="device">
+    <div class="ring"></div>
+    <div class="brand">WIKIPET</div>
+    <div class="bezel"><canvas id="lcd" width="480" height="560"></canvas></div>
+    <div class="dpad">
+      <button class="btn u" data-btn="U" aria-label="Up">&#9650;</button>
+      <button class="btn l" data-btn="L" aria-label="Left">&#9664;</button>
+      <button class="btn c" tabindex="-1" aria-hidden="true"></button>
+      <button class="btn r" data-btn="R" aria-label="Right">&#9654;</button>
+      <button class="btn d" data-btn="D" aria-label="Down">&#9660;</button>
+    </div>
+    <div class="ab">
+      <button class="btn a" data-btn="A" aria-label="A">A</button>
+      <button class="btn b" data-btn="B" aria-label="B">B</button>
+    </div>
+  </div>
+  <div class="side">
+    <h1>WikiPet emulator</h1>
+    <p>A reading pet with an offline library. Feed it by reading articles; it decorates its room with what it learns.</p>
+    <p>Keyboard: arrows = D-pad, <kbd>Z</kbd> or <kbd>Enter</kbd> = A, <kbd>X</kbd> or <kbd>Esc</kbd> = B.</p>
+    <p><small>Screen is 240x280 at true pixel scale x2, same as the 1.69" panel. With "Demo speed" on, a read counts after 20 s and food drops every 2 minutes so a session fits a workshop; turn it off to feel the real pace.</small></p>
+    <div class="tools">
+      <label><input type="file" id="packfile" accept=".json,application/json"> Plug in USB: load a pack (.json)</label>
+      <button id="starve">Simulate 6 hours away (food -3)</button>
+      <button id="reset">Factory reset pet</button>
+    </div>
+    <div id="panel"></div>
+    <details class="tuning"><summary>Tuning: dial in the gameplay</summary>
+      <p><small>Change a number and keep playing; nothing is saved between reloads. When it feels right, "Copy as wp_core.h lines" gives the firmware constants to paste.</small></p>
+      <div id="tuning"></div>
+    </details>
+    <p><small>Articles are from Simple English Wikipedia (CC BY-SA 4.0). Pet and decoration art: Pocket Witch by Faultbox and Icons Essential by Crusenho, CC BY 4.0, modified.</small></p>
+  </div>
+</div>
+<script src="packs.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

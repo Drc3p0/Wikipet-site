@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WikiPet pack loader</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --bg:#f4efe6; --ink:#2b2b33; --dim:#8a8794; --nav:#3b3a4a; --hi:#ffd166; --link:#1f5fa8; --green:#4f9d5d; --red:#d64545; }
+  body { margin:0; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; background:var(--bg); color:var(--ink); }
+  header { background:var(--nav); color:#f4efe6; padding:14px 20px; display:flex; align-items:center; gap:16px; }
+  header h1 { margin:0; font-size:20px; } header .st { margin-left:auto; font-size:13px; opacity:.85 }
+  .topnav a { color:#f4efe6; text-decoration:none; margin-right:14px; opacity:.75 } .topnav a.on, .topnav a:hover { opacity:1; border-bottom:2px solid var(--hi) }
+  .emu { grid-column:1/-1 } .emu iframe { width:100%; height:720px; border:0; border-radius:8px; background:#2a2834 }
+  main { max-width: 900px; margin: 0 auto; padding: 20px; display:grid; grid-template-columns: 1fr 1fr; gap:20px; }
+  section { background:#fff; border:2px solid var(--nav); border-radius:10px; padding:14px; }
+  h2 { margin:0 0 10px; font-size:16px; }
+  button { font:inherit; background:var(--nav); color:#fff; border:0; border-radius:6px; padding:8px 12px; cursor:pointer; }
+  button.hi { background:var(--hi); color:var(--ink); font-weight:bold } button:disabled { opacity:.4; cursor:default }
+  button.sm { padding:4px 8px; font-size:12px }
+  ul { list-style:none; padding:0; margin:0 } li { display:flex; align-items:center; gap:8px; padding:8px 4px; border-bottom:1px solid #eee } li .n { flex:1 } li .b { color:var(--dim); font-size:12px }
+  .bar { height:10px; background:#e8d5c0; border-radius:5px; overflow:hidden; margin:8px 0 } .bar i { display:block; height:100%; background:var(--green) }
+  #log { grid-column: 1 / -1; font-size:12px; white-space:pre-wrap; max-height:200px; overflow:auto; background:#2b2b33; color:#cfd; padding:10px; border-radius:8px }
+  .warn { background:#fff3cd; border:1px solid #ffd166; padding:10px; border-radius:8px; grid-column:1/-1 }
+  .tag { font-size:11px; background:#eee; border-radius:4px; padding:1px 5px; color:var(--dim) }
+  @media (max-width:700px){ main { grid-template-columns:1fr } }
+</style>
+</head>
+<body>
+<header>
+  <h1>WikiPet</h1>
+  <nav class="topnav"><a href="./" class="on">Loader</a><a href="emulator/">Emulator</a><a href="guide/">Guide</a></nav>
+  <button id="connect" class="hi">Connect WikiPet</button>
+  <span class="st" id="status">not connected</span>
+</header>
+<main>
+  <section style="grid-column:1/-1">
+    <h2>Step 1: firmware (new or blank XIAO only)</h2>
+    <p style="font-size:13px;color:var(--dim)">Skip this if the pet already shows a screen. Otherwise flash the WikiPet firmware here first. The right image for your chip (ESP32-C3, S3 or C6) is picked automatically. After flashing, click Connect WikiPet and install packs.</p>
+    <script type="module" src="vendor/esp-web-tools/install-button.js"></script>
+    <esp-web-install-button manifest="manifest.json"><button slot="activate" class="sm">Flash firmware</button><span slot="unsupported" style="font-size:12px;color:var(--dim)">Flashing needs Chrome or Edge on a computer.</span><span slot="not-allowed" style="font-size:12px;color:var(--dim)">Flashing needs HTTPS.</span></esp-web-install-button>
+  </section>
+  <div class="warn" id="nowebserial" hidden>This page needs Web Serial, which works in Chrome, Edge and other Chromium browsers on a computer. On iPhone, iPad, Firefox and Safari it will not connect.</div>
+  <section>
+    <h2>Step 2: on the WikiPet <span class="tag" id="devinfo"></span></h2>
+    <div class="bar"><i id="flashbar" style="width:0"></i></div>
+    <div id="flashtxt" style="font-size:12px;color:var(--dim)">connect to see the installed packs</div>
+    <ul id="device"></ul>
+  </section>
+  <section>
+    <h2>Step 3: pack catalog</h2>
+    <div style="font-size:12px;color:var(--dim);margin-bottom:6px">Packs are read-only bundles of Simple English Wikipedia articles (CC BY-SA 4.0). Click Install to copy one to the pet over USB.</div>
+    <ul id="catalog"></ul>
+    <p style="font-size:12px;color:var(--dim)">Have your own pack? <input type="file" id="ownfile" accept=".wpk"> <button id="ownput" class="sm" disabled>Install file</button></p>
+  </section>
+  <section style="grid-column:1/-1">
+    <h2>Pet</h2>
+    <div id="pet" style="font-size:13px;color:var(--dim)">connect to see the pet</div>
+    <p><button id="settime" class="sm" disabled>Sync clock</button> <button id="reset" class="sm" disabled>Reset pet (wipes progress)</button></p>
+  </section>
+  <section class="emu">
+    <h2>Try it first: the emulator</h2>
+    <p style="font-size:13px;color:var(--dim)">The same pet, in the browser, with the same packs. Arrow keys are the D-pad, Z is A, X is B. Open it full size at <a href="emulator/">emulator/</a>.</p>
+    <iframe src="emulator/" title="WikiPet emulator" loading="lazy"></iframe>
+  </section>
+  <pre id="log"></pre>
+</main>
+<script>
+// ------------------------------------------------------------------
+// Protocol (text lines over USB CDC at any baud):
+//   WP?                 -> WP OK fw=.. free=.. total=.. bat=.. pet=..
+//   LS                  -> PACK <file> <bytes> <name> ... END
+//   RM <file>           -> OK
+//   PUT <file> <bytes>  -> GO, then 1024-byte chunks, device answers ACK <n> per chunk, DONE at the end
+//   TIME <epoch>        -> OK
+//   STAT                -> JSON line
+//   RESET               -> OK
+// ------------------------------------------------------------------
+const $ = s => document.querySelector(s);
+const log = (...a) => { const el = $('#log'); el.textContent += a.join(' ') + '\n'; el.scrollTop = el.scrollHeight; };
+let port = null, reader = null, writer = null, lineQueue = [], lineWaiters = [], rawMode = false;
+let catalog = [];
+
+if (!('serial' in navigator)) { $('#nowebserial').hidden = false; $('#connect').disabled = true; }
+else { const fp = document.permissionsPolicy || document.featurePolicy; if (fp && fp.allowsFeature && !fp.allowsFeature('serial')) { $('#nowebserial').hidden = false; $('#nowebserial').textContent = 'This copy of the page is shown inside another site, which blocks USB access. Open it at its own address (the hosted WikiPet page, or run a local server in the loader folder) to connect a pet. Everything below still shows what the page does.'; $('#connect').disabled = true; } }
+
+async function readLoop() {
+  const dec = new TextDecoder(); let buf = '';
+  try {
+    while (port && port.readable) {
+      const { value, done } = await reader.read(); if (done) break;
+      buf += dec.decode(value, { stream: true });
+      let i; while ((i = buf.indexOf('\n')) >= 0) { const l = buf.slice(0, i).replace(/\r$/, ''); buf = buf.slice(i + 1); if (l.startsWith('LOG ')) { log('[pet] ' + l.slice(4)); continue; } if (lineWaiters.length) lineWaiters.shift()(l); else lineQueue.push(l); }
+    }
+  } catch (e) { log('read error: ' + e.message); }
+}
+function nextLine(timeout = 8000) {
+  if (lineQueue.length) return Promise.resolve(lineQueue.shift());
+  return new Promise((res, rej) => { const t = setTimeout(() => { const i = lineWaiters.indexOf(res); if (i >= 0) lineWaiters.splice(i, 1); rej(new Error('timeout')); }, timeout); lineWaiters.push(l => { clearTimeout(t); res(l); }); });
+}
+async function send(s) { await writer.write(new TextEncoder().encode(s + '\n')); }
+async function cmd(s, timeout) { lineQueue = []; await send(s); return await nextLine(timeout); }
+
+async function connect() {
+  try {
+    port = await navigator.serial.requestPort({ filters: [{ usbVendorId: 0x303a }] });   // Espressif USB VID
+    await port.open({ baudRate: 115200 });
+    reader = port.readable.getReader(); writer = port.writable.getWriter();
+    readLoop();
+    await new Promise(r => setTimeout(r, 300));
+    const hello = await cmd('WP?');
+    if (!hello.startsWith('WP OK')) throw new Error('not a WikiPet: ' + hello);
+    $('#status').textContent = 'connected'; $('#devinfo').textContent = hello.replace('WP OK ', '');
+    ['#settime', '#reset', '#ownput'].forEach(s => $(s).disabled = false);
+    await send('TIME ' + Math.floor(Date.now() / 1000)); await nextLine();
+    await refresh();
+  } catch (e) { log('connect failed: ' + e.message); $('#status').textContent = 'not connected'; }
+}
+let devPacks = [], free = 0, total = 0;
+async function refresh() {
+  const hello = await cmd('WP?');
+  const kv = Object.fromEntries(hello.replace('WP OK ', '').split(' ').map(x => x.split('=')));
+  free = +kv.free; total = +kv.total;
+  lineQueue = []; await send('LS'); devPacks = [];
+  for (;;) { const l = await nextLine(); if (l === 'END') break; const m = l.match(/^PACK (\S+) (\d+) (.*)$/); if (m) devPacks.push({ file: m[1], bytes: +m[2], name: m[3] }); }
+  const used = total - free;
+  $('#flashbar').style.width = Math.min(100, used * 100 / total) + '%'; $('#flashbar').style.background = used > total * 0.9 ? 'var(--red)' : 'var(--green)';
+  $('#flashtxt').textContent = `${(used / 1024).toFixed(0)} KB used of ${(total / 1024).toFixed(0)} KB, battery ${kv.bat} mV`;
+  $('#device').innerHTML = devPacks.map(p => `<li><span class="n">${esc(p.name)}</span><span class="b">${(p.bytes / 1024).toFixed(0)} KB</span><button class="sm" data-rm="${esc(p.file)}">Remove</button></li>`).join('') || '<li><span class="n" style="color:var(--dim)">no packs on the pet yet</span></li>';
+  const stat = await cmd('STAT'); try { const j = JSON.parse(stat); $('#pet').textContent = `${j.pet}: food ${j.hunger}/10, ${j.reads} articles read, ${j.today} today`; } catch (e) {}
+  renderCatalog();
+}
+const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function renderCatalog() {
+  $('#catalog').innerHTML = catalog.map((p, i) => {
+    const on = devPacks.some(d => d.file.endsWith('/' + p.file) || d.name === p.name);
+    const full = devPacks.length >= 8;   // firmware WP_MAX_PACKS
+    const fits = (p.bytes <= free && !full) || on;
+    const why = full ? 'the pet holds 8 packs: remove one first' : 'not enough free flash: remove a pack first';
+    return `<li><span class="n">${esc(p.name)} <span class="tag">${p.articles} articles</span></span><span class="b">${(p.bytes / 1024).toFixed(0)} KB</span>` +
+      (on ? `<span class="tag">installed</span>` : `<button class="sm" data-install="${i}" ${port && fits ? '' : 'disabled'} title="${fits ? '' : why}">Install</button>`) + `</li>`;
+  }).join('');
+}
+async function putPack(name, bytes) {
+  const file = name.replace(/[^A-Za-z0-9_.-]/g, '_');
+  const r = await cmd(`PUT ${file} ${bytes.length}`);
+  if (r !== 'GO') throw new Error('device said ' + r);
+  for (let off = 0; off < bytes.length; off += 1024) {
+    await writer.write(bytes.subarray(off, Math.min(off + 1024, bytes.length)));
+    const ack = await nextLine(10000); if (!ack.startsWith('ACK')) throw new Error('device said ' + ack);
+    $('#status').textContent = `sending ${file} ${Math.round(100 * Math.min(off + 1024, bytes.length) / bytes.length)}%`;
+  }
+  const done = await nextLine(15000); if (done !== 'DONE') throw new Error('device said ' + done);
+  $('#status').textContent = 'connected'; log('installed ' + file);
+}
+document.addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  try {
+    if (b.dataset.install !== undefined) { const p = catalog[+b.dataset.install]; b.disabled = true; const bytes = p.data ? Uint8Array.from(atob(p.data), c => c.charCodeAt(0)) : new Uint8Array(await (await fetch('packs/' + p.file)).arrayBuffer()); await putPack(p.file, bytes); await refresh(); }   // p.data: pack inlined as base64 (preview copy)
+    if (b.dataset.rm) { if (!confirm('Remove ' + b.dataset.rm + ' from the pet?')) return; log(await cmd('RM ' + b.dataset.rm)); await refresh(); }
+    if (b.id === 'settime') { log('clock: ' + await cmd('TIME ' + Math.floor(Date.now() / 1000))); }
+    if (b.id === 'reset') { if (confirm('Really reset the pet? Progress and decorations are wiped.')) { log('reset: ' + await cmd('RESET')); await refresh(); } }
+    if (b.id === 'ownput') { const f = $('#ownfile').files[0]; if (!f) return; const bytes = new Uint8Array(await f.arrayBuffer()); if (String.fromCharCode(...bytes.subarray(0, 4)) !== 'WPK1') throw new Error('not a .wpk pack'); await putPack(f.name, bytes); await refresh(); }
+  } catch (err) { log('error: ' + err.message); $('#status').textContent = 'connected'; }
+});
+$('#connect').addEventListener('click', connect);
+fetch('catalog.json').then(r => r.json()).then(j => { catalog = j; renderCatalog(); }).catch(() => log('catalog.json not found next to this page'));
+if ('serial' in navigator) navigator.serial.addEventListener('disconnect', () => { port = null; $('#status').textContent = 'disconnected'; });
+</script>
+</body>
+</html>

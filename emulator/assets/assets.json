@@ -1,0 +1,3308 @@
+{
+ "atlas": "atlas.png",
+ "rects": {
+  "decor_0_0": [
+   0,
+   0,
+   11,
+   15
+  ],
+  "decor_0_1": [
+   48,
+   0,
+   20,
+   20
+  ],
+  "decor_0_2": [
+   96,
+   0,
+   28,
+   27
+  ],
+  "decor_1_0": [
+   144,
+   0,
+   16,
+   16
+  ],
+  "decor_1_1": [
+   192,
+   0,
+   20,
+   20
+  ],
+  "decor_1_2_f0": [
+   240,
+   0,
+   8,
+   9
+  ],
+  "decor_1_2_f1": [
+   288,
+   0,
+   8,
+   9
+  ],
+  "decor_1_2_f2": [
+   336,
+   0,
+   8,
+   9
+  ],
+  "decor_1_2_f3": [
+   384,
+   0,
+   8,
+   9
+  ],
+  "decor_1_2_f4": [
+   432,
+   0,
+   8,
+   9
+  ],
+  "decor_1_2_f5": [
+   480,
+   0,
+   8,
+   9
+  ],
+  "decor_2_0": [
+   528,
+   0,
+   7,
+   8
+  ],
+  "decor_2_1": [
+   576,
+   0,
+   14,
+   16
+  ],
+  "decor_2_2": [
+   624,
+   0,
+   16,
+   16
+  ],
+  "decor_3_0": [
+   672,
+   0,
+   11,
+   12
+  ],
+  "decor_3_1": [
+   720,
+   0,
+   16,
+   16
+  ],
+  "decor_3_2": [
+   768,
+   0,
+   32,
+   48
+  ],
+  "decor_4_0": [
+   816,
+   0,
+   10,
+   11
+  ],
+  "decor_4_1": [
+   864,
+   0,
+   16,
+   15
+  ],
+  "decor_4_2": [
+   912,
+   0,
+   32,
+   36
+  ],
+  "decor_5_0": [
+   960,
+   0,
+   16,
+   16
+  ],
+  "decor_5_1": [
+   1008,
+   0,
+   20,
+   20
+  ],
+  "decor_5_2": [
+   1056,
+   0,
+   11,
+   16
+  ],
+  "decor_6_0": [
+   1104,
+   0,
+   16,
+   16
+  ],
+  "decor_6_1": [
+   0,
+   50,
+   16,
+   16
+  ],
+  "decor_6_2": [
+   48,
+   50,
+   13,
+   40
+  ],
+  "decor_7_0": [
+   96,
+   50,
+   16,
+   16
+  ],
+  "decor_7_1": [
+   144,
+   50,
+   20,
+   20
+  ],
+  "decor_7_2": [
+   192,
+   50,
+   26,
+   15
+  ],
+  "decor_8_0": [
+   240,
+   50,
+   16,
+   16
+  ],
+  "decor_8_1": [
+   288,
+   50,
+   16,
+   16
+  ],
+  "decor_8_2": [
+   336,
+   50,
+   16,
+   15
+  ],
+  "decor_9_0": [
+   384,
+   50,
+   20,
+   20
+  ],
+  "decor_9_1": [
+   432,
+   50,
+   14,
+   14
+  ],
+  "decor_9_2": [
+   480,
+   50,
+   28,
+   27
+  ],
+  "decor_10_0": [
+   528,
+   50,
+   16,
+   16
+  ],
+  "decor_10_1": [
+   576,
+   50,
+   16,
+   15
+  ],
+  "decor_10_2": [
+   624,
+   50,
+   15,
+   16
+  ],
+  "decor_11_0": [
+   672,
+   50,
+   32,
+   16
+  ],
+  "decor_11_1": [
+   720,
+   50,
+   20,
+   20
+  ],
+  "decor_11_2": [
+   768,
+   50,
+   46,
+   16
+  ],
+  "decor_12_0": [
+   816,
+   50,
+   16,
+   16
+  ],
+  "decor_12_1": [
+   864,
+   50,
+   20,
+   20
+  ],
+  "decor_12_2": [
+   912,
+   50,
+   32,
+   15
+  ],
+  "decor_13_0": [
+   960,
+   50,
+   16,
+   16
+  ],
+  "decor_13_1": [
+   1008,
+   50,
+   16,
+   16
+  ],
+  "decor_13_2": [
+   1056,
+   50,
+   16,
+   16
+  ],
+  "decor_14_0": [
+   1104,
+   50,
+   14,
+   8
+  ],
+  "decor_14_1": [
+   0,
+   100,
+   9,
+   31
+  ],
+  "decor_14_2": [
+   48,
+   100,
+   32,
+   32
+  ],
+  "decor_15_0": [
+   96,
+   100,
+   16,
+   16
+  ],
+  "decor_15_1": [
+   144,
+   100,
+   16,
+   16
+  ],
+  "decor_15_2": [
+   192,
+   100,
+   16,
+   15
+  ],
+  "decor_16_0": [
+   240,
+   100,
+   16,
+   16
+  ],
+  "decor_16_1": [
+   288,
+   100,
+   20,
+   20
+  ],
+  "decor_16_2": [
+   336,
+   100,
+   24,
+   32
+  ],
+  "decor_17_0": [
+   384,
+   100,
+   16,
+   16
+  ],
+  "decor_17_1": [
+   432,
+   100,
+   16,
+   16
+  ],
+  "decor_17_2": [
+   480,
+   100,
+   32,
+   15
+  ],
+  "base_wall": [
+   528,
+   100,
+   16,
+   16
+  ],
+  "base_window": [
+   576,
+   100,
+   16,
+   16
+  ],
+  "base_wall_bottom": [
+   624,
+   100,
+   16,
+   16
+  ],
+  "base_floor": [
+   672,
+   100,
+   16,
+   16
+  ],
+  "base_shelf_plank": [
+   720,
+   100,
+   22,
+   10
+  ],
+  "base_bookcase": [
+   768,
+   100,
+   32,
+   32
+  ],
+  "base_table": [
+   816,
+   100,
+   28,
+   27
+  ],
+  "base_rug_green": [
+   864,
+   100,
+   32,
+   15
+  ],
+  "base_icon_food": [
+   912,
+   100,
+   10,
+   10
+  ],
+  "base_icon_book": [
+   960,
+   100,
+   16,
+   16
+  ],
+  "base_icon_battery": [
+   1008,
+   100,
+   16,
+   16
+  ],
+  "base_icon_sleep": [
+   1056,
+   100,
+   16,
+   16
+  ],
+  "base_icon_plug": [
+   1104,
+   100,
+   16,
+   16
+  ],
+  "base_icon_gear": [
+   0,
+   150,
+   16,
+   16
+  ],
+  "base_icon_search": [
+   48,
+   150,
+   16,
+   16
+  ],
+  "base_icon_home": [
+   96,
+   150,
+   16,
+   16
+  ],
+  "base_icon_info": [
+   144,
+   150,
+   16,
+   16
+  ],
+  "base_icon_lock": [
+   192,
+   150,
+   16,
+   16
+  ],
+  "base_icon_download": [
+   240,
+   150,
+   16,
+   16
+  ],
+  "egg_0": [
+   288,
+   150,
+   12,
+   13
+  ],
+  "egg_1": [
+   336,
+   150,
+   12,
+   13
+  ],
+  "egg_2": [
+   384,
+   150,
+   12,
+   13
+  ],
+  "egg_3": [
+   432,
+   150,
+   12,
+   13
+  ],
+  "egg_4": [
+   480,
+   150,
+   12,
+   13
+  ],
+  "egg_5": [
+   528,
+   150,
+   12,
+   13
+  ],
+  "egg_6": [
+   576,
+   150,
+   12,
+   13
+  ],
+  "egg_7": [
+   624,
+   150,
+   12,
+   13
+  ],
+  "egg_8": [
+   672,
+   150,
+   12,
+   13
+  ],
+  "egg_9": [
+   720,
+   150,
+   12,
+   13
+  ],
+  "egg_10": [
+   768,
+   150,
+   12,
+   13
+  ],
+  "egg_11": [
+   816,
+   150,
+   12,
+   13
+  ],
+  "egg_12": [
+   864,
+   150,
+   12,
+   13
+  ],
+  "egg_13": [
+   912,
+   150,
+   12,
+   13
+  ],
+  "slime_gold_f0": [
+   960,
+   150,
+   12,
+   14
+  ],
+  "slime_gold_f1": [
+   1008,
+   150,
+   12,
+   14
+  ],
+  "slime_gold_f2": [
+   1056,
+   150,
+   12,
+   14
+  ],
+  "slime_gold_f3": [
+   1104,
+   150,
+   12,
+   14
+  ],
+  "slime_gold_f4": [
+   0,
+   200,
+   12,
+   14
+  ],
+  "slime_gold_f5": [
+   48,
+   200,
+   12,
+   14
+  ],
+  "slime_gold_f6": [
+   96,
+   200,
+   12,
+   14
+  ],
+  "slime_gold_f7": [
+   144,
+   200,
+   12,
+   14
+  ],
+  "slime_green_f0": [
+   192,
+   200,
+   12,
+   14
+  ],
+  "slime_green_f1": [
+   240,
+   200,
+   12,
+   14
+  ],
+  "slime_green_f2": [
+   288,
+   200,
+   12,
+   14
+  ],
+  "slime_green_f3": [
+   336,
+   200,
+   12,
+   14
+  ],
+  "slime_green_f4": [
+   384,
+   200,
+   12,
+   14
+  ],
+  "slime_green_f5": [
+   432,
+   200,
+   12,
+   14
+  ],
+  "slime_green_f6": [
+   480,
+   200,
+   12,
+   14
+  ],
+  "slime_green_f7": [
+   528,
+   200,
+   12,
+   14
+  ],
+  "slime_lightblue_f0": [
+   576,
+   200,
+   12,
+   14
+  ],
+  "slime_lightblue_f1": [
+   624,
+   200,
+   12,
+   14
+  ],
+  "slime_lightblue_f2": [
+   672,
+   200,
+   12,
+   14
+  ],
+  "slime_lightblue_f3": [
+   720,
+   200,
+   12,
+   14
+  ],
+  "slime_lightblue_f4": [
+   768,
+   200,
+   12,
+   14
+  ],
+  "slime_lightblue_f5": [
+   816,
+   200,
+   12,
+   14
+  ],
+  "slime_lightblue_f6": [
+   864,
+   200,
+   12,
+   14
+  ],
+  "slime_lightblue_f7": [
+   912,
+   200,
+   12,
+   14
+  ],
+  "slime_pink_f0": [
+   960,
+   200,
+   12,
+   14
+  ],
+  "slime_pink_f1": [
+   1008,
+   200,
+   12,
+   14
+  ],
+  "slime_pink_f2": [
+   1056,
+   200,
+   12,
+   14
+  ],
+  "slime_pink_f3": [
+   1104,
+   200,
+   12,
+   14
+  ],
+  "slime_pink_f4": [
+   0,
+   250,
+   12,
+   14
+  ],
+  "slime_pink_f5": [
+   48,
+   250,
+   12,
+   14
+  ],
+  "slime_pink_f6": [
+   96,
+   250,
+   12,
+   14
+  ],
+  "slime_pink_f7": [
+   144,
+   250,
+   12,
+   14
+  ],
+  "slime_purple_f0": [
+   192,
+   250,
+   12,
+   14
+  ],
+  "slime_purple_f1": [
+   240,
+   250,
+   12,
+   14
+  ],
+  "slime_purple_f2": [
+   288,
+   250,
+   12,
+   14
+  ],
+  "slime_purple_f3": [
+   336,
+   250,
+   12,
+   14
+  ],
+  "slime_purple_f4": [
+   384,
+   250,
+   12,
+   14
+  ],
+  "slime_purple_f5": [
+   432,
+   250,
+   12,
+   14
+  ],
+  "slime_purple_f6": [
+   480,
+   250,
+   12,
+   14
+  ],
+  "slime_purple_f7": [
+   528,
+   250,
+   12,
+   14
+  ],
+  "slime_violet_f0": [
+   576,
+   250,
+   12,
+   14
+  ],
+  "slime_violet_f1": [
+   624,
+   250,
+   12,
+   14
+  ],
+  "slime_violet_f2": [
+   672,
+   250,
+   12,
+   14
+  ],
+  "slime_violet_f3": [
+   720,
+   250,
+   12,
+   14
+  ],
+  "slime_violet_f4": [
+   768,
+   250,
+   12,
+   14
+  ],
+  "slime_violet_f5": [
+   816,
+   250,
+   12,
+   14
+  ],
+  "slime_violet_f6": [
+   864,
+   250,
+   12,
+   14
+  ],
+  "slime_violet_f7": [
+   912,
+   250,
+   12,
+   14
+  ],
+  "slime_red_f0": [
+   960,
+   250,
+   12,
+   14
+  ],
+  "slime_red_f1": [
+   1008,
+   250,
+   12,
+   14
+  ],
+  "slime_red_f2": [
+   1056,
+   250,
+   12,
+   14
+  ],
+  "slime_red_f3": [
+   1104,
+   250,
+   12,
+   14
+  ],
+  "slime_red_f4": [
+   0,
+   300,
+   12,
+   14
+  ],
+  "slime_red_f5": [
+   48,
+   300,
+   12,
+   14
+  ],
+  "slime_red_f6": [
+   96,
+   300,
+   12,
+   14
+  ],
+  "slime_red_f7": [
+   144,
+   300,
+   12,
+   14
+  ],
+  "slime_aquamarine_f0": [
+   192,
+   300,
+   12,
+   14
+  ],
+  "slime_aquamarine_f1": [
+   240,
+   300,
+   12,
+   14
+  ],
+  "slime_aquamarine_f2": [
+   288,
+   300,
+   12,
+   14
+  ],
+  "slime_aquamarine_f3": [
+   336,
+   300,
+   12,
+   14
+  ],
+  "slime_aquamarine_f4": [
+   384,
+   300,
+   12,
+   14
+  ],
+  "slime_aquamarine_f5": [
+   432,
+   300,
+   12,
+   14
+  ],
+  "slime_aquamarine_f6": [
+   480,
+   300,
+   12,
+   14
+  ],
+  "slime_aquamarine_f7": [
+   528,
+   300,
+   12,
+   14
+  ],
+  "slime_palegreen_f0": [
+   576,
+   300,
+   12,
+   14
+  ],
+  "slime_palegreen_f1": [
+   624,
+   300,
+   12,
+   14
+  ],
+  "slime_palegreen_f2": [
+   672,
+   300,
+   12,
+   14
+  ],
+  "slime_palegreen_f3": [
+   720,
+   300,
+   12,
+   14
+  ],
+  "slime_palegreen_f4": [
+   768,
+   300,
+   12,
+   14
+  ],
+  "slime_palegreen_f5": [
+   816,
+   300,
+   12,
+   14
+  ],
+  "slime_palegreen_f6": [
+   864,
+   300,
+   12,
+   14
+  ],
+  "slime_palegreen_f7": [
+   912,
+   300,
+   12,
+   14
+  ],
+  "slime_blue_f0": [
+   960,
+   300,
+   12,
+   14
+  ],
+  "slime_blue_f1": [
+   1008,
+   300,
+   12,
+   14
+  ],
+  "slime_blue_f2": [
+   1056,
+   300,
+   12,
+   14
+  ],
+  "slime_blue_f3": [
+   1104,
+   300,
+   12,
+   14
+  ],
+  "slime_blue_f4": [
+   0,
+   350,
+   12,
+   14
+  ],
+  "slime_blue_f5": [
+   48,
+   350,
+   12,
+   14
+  ],
+  "slime_blue_f6": [
+   96,
+   350,
+   12,
+   14
+  ],
+  "slime_blue_f7": [
+   144,
+   350,
+   12,
+   14
+  ],
+  "slime_darkblue_f0": [
+   192,
+   350,
+   12,
+   14
+  ],
+  "slime_darkblue_f1": [
+   240,
+   350,
+   12,
+   14
+  ],
+  "slime_darkblue_f2": [
+   288,
+   350,
+   12,
+   14
+  ],
+  "slime_darkblue_f3": [
+   336,
+   350,
+   12,
+   14
+  ],
+  "slime_darkblue_f4": [
+   384,
+   350,
+   12,
+   14
+  ],
+  "slime_darkblue_f5": [
+   432,
+   350,
+   12,
+   14
+  ],
+  "slime_darkblue_f6": [
+   480,
+   350,
+   12,
+   14
+  ],
+  "slime_darkblue_f7": [
+   528,
+   350,
+   12,
+   14
+  ],
+  "slime_maroon_f0": [
+   576,
+   350,
+   12,
+   14
+  ],
+  "slime_maroon_f1": [
+   624,
+   350,
+   12,
+   14
+  ],
+  "slime_maroon_f2": [
+   672,
+   350,
+   12,
+   14
+  ],
+  "slime_maroon_f3": [
+   720,
+   350,
+   12,
+   14
+  ],
+  "slime_maroon_f4": [
+   768,
+   350,
+   12,
+   14
+  ],
+  "slime_maroon_f5": [
+   816,
+   350,
+   12,
+   14
+  ],
+  "slime_maroon_f6": [
+   864,
+   350,
+   12,
+   14
+  ],
+  "slime_maroon_f7": [
+   912,
+   350,
+   12,
+   14
+  ],
+  "slime_orange_f0": [
+   960,
+   350,
+   12,
+   14
+  ],
+  "slime_orange_f1": [
+   1008,
+   350,
+   12,
+   14
+  ],
+  "slime_orange_f2": [
+   1056,
+   350,
+   12,
+   14
+  ],
+  "slime_orange_f3": [
+   1104,
+   350,
+   12,
+   14
+  ],
+  "slime_orange_f4": [
+   0,
+   400,
+   12,
+   14
+  ],
+  "slime_orange_f5": [
+   48,
+   400,
+   12,
+   14
+  ],
+  "slime_orange_f6": [
+   96,
+   400,
+   12,
+   14
+  ],
+  "slime_orange_f7": [
+   144,
+   400,
+   12,
+   14
+  ],
+  "slime_bluegreen_f0": [
+   192,
+   400,
+   12,
+   14
+  ],
+  "slime_bluegreen_f1": [
+   240,
+   400,
+   12,
+   14
+  ],
+  "slime_bluegreen_f2": [
+   288,
+   400,
+   12,
+   14
+  ],
+  "slime_bluegreen_f3": [
+   336,
+   400,
+   12,
+   14
+  ],
+  "slime_bluegreen_f4": [
+   384,
+   400,
+   12,
+   14
+  ],
+  "slime_bluegreen_f5": [
+   432,
+   400,
+   12,
+   14
+  ],
+  "slime_bluegreen_f6": [
+   480,
+   400,
+   12,
+   14
+  ],
+  "slime_bluegreen_f7": [
+   528,
+   400,
+   12,
+   14
+  ],
+  "ghost_white_f0": [
+   576,
+   400,
+   18,
+   22
+  ],
+  "ghost_white_f1": [
+   624,
+   400,
+   18,
+   22
+  ],
+  "ghost_white_f2": [
+   672,
+   400,
+   18,
+   22
+  ],
+  "ghost_white_f3": [
+   720,
+   400,
+   18,
+   22
+  ],
+  "ghost_white_f4": [
+   768,
+   400,
+   18,
+   22
+  ],
+  "ghost_white_f5": [
+   816,
+   400,
+   18,
+   22
+  ],
+  "ghost_white_f6": [
+   864,
+   400,
+   18,
+   22
+  ],
+  "ghost_white_f7": [
+   912,
+   400,
+   18,
+   22
+  ],
+  "ghost_blue_f0": [
+   960,
+   400,
+   18,
+   22
+  ],
+  "ghost_blue_f1": [
+   1008,
+   400,
+   18,
+   22
+  ],
+  "ghost_blue_f2": [
+   1056,
+   400,
+   18,
+   22
+  ],
+  "ghost_blue_f3": [
+   1104,
+   400,
+   18,
+   22
+  ],
+  "ghost_blue_f4": [
+   0,
+   450,
+   18,
+   22
+  ],
+  "ghost_blue_f5": [
+   48,
+   450,
+   18,
+   22
+  ],
+  "ghost_blue_f6": [
+   96,
+   450,
+   18,
+   22
+  ],
+  "ghost_blue_f7": [
+   144,
+   450,
+   18,
+   22
+  ],
+  "ghost_lightblue_f0": [
+   192,
+   450,
+   18,
+   22
+  ],
+  "ghost_lightblue_f1": [
+   240,
+   450,
+   18,
+   22
+  ],
+  "ghost_lightblue_f2": [
+   288,
+   450,
+   18,
+   22
+  ],
+  "ghost_lightblue_f3": [
+   336,
+   450,
+   18,
+   22
+  ],
+  "ghost_lightblue_f4": [
+   384,
+   450,
+   18,
+   22
+  ],
+  "ghost_lightblue_f5": [
+   432,
+   450,
+   18,
+   22
+  ],
+  "ghost_lightblue_f6": [
+   480,
+   450,
+   18,
+   22
+  ],
+  "ghost_lightblue_f7": [
+   528,
+   450,
+   18,
+   22
+  ],
+  "ghost_green_f0": [
+   576,
+   450,
+   18,
+   22
+  ],
+  "ghost_green_f1": [
+   624,
+   450,
+   18,
+   22
+  ],
+  "ghost_green_f2": [
+   672,
+   450,
+   18,
+   22
+  ],
+  "ghost_green_f3": [
+   720,
+   450,
+   18,
+   22
+  ],
+  "ghost_green_f4": [
+   768,
+   450,
+   18,
+   22
+  ],
+  "ghost_green_f5": [
+   816,
+   450,
+   18,
+   22
+  ],
+  "ghost_green_f6": [
+   864,
+   450,
+   18,
+   22
+  ],
+  "ghost_green_f7": [
+   912,
+   450,
+   18,
+   22
+  ],
+  "ghost_gold_f0": [
+   960,
+   450,
+   18,
+   22
+  ],
+  "ghost_gold_f1": [
+   1008,
+   450,
+   18,
+   22
+  ],
+  "ghost_gold_f2": [
+   1056,
+   450,
+   18,
+   22
+  ],
+  "ghost_gold_f3": [
+   1104,
+   450,
+   18,
+   22
+  ],
+  "ghost_gold_f4": [
+   0,
+   500,
+   18,
+   22
+  ],
+  "ghost_gold_f5": [
+   48,
+   500,
+   18,
+   22
+  ],
+  "ghost_gold_f6": [
+   96,
+   500,
+   18,
+   22
+  ],
+  "ghost_gold_f7": [
+   144,
+   500,
+   18,
+   22
+  ],
+  "ghost_purple_f0": [
+   192,
+   500,
+   18,
+   22
+  ],
+  "ghost_purple_f1": [
+   240,
+   500,
+   18,
+   22
+  ],
+  "ghost_purple_f2": [
+   288,
+   500,
+   18,
+   22
+  ],
+  "ghost_purple_f3": [
+   336,
+   500,
+   18,
+   22
+  ],
+  "ghost_purple_f4": [
+   384,
+   500,
+   18,
+   22
+  ],
+  "ghost_purple_f5": [
+   432,
+   500,
+   18,
+   22
+  ],
+  "ghost_purple_f6": [
+   480,
+   500,
+   18,
+   22
+  ],
+  "ghost_purple_f7": [
+   528,
+   500,
+   18,
+   22
+  ],
+  "ghost_red_f0": [
+   576,
+   500,
+   18,
+   22
+  ],
+  "ghost_red_f1": [
+   624,
+   500,
+   18,
+   22
+  ],
+  "ghost_red_f2": [
+   672,
+   500,
+   18,
+   22
+  ],
+  "ghost_red_f3": [
+   720,
+   500,
+   18,
+   22
+  ],
+  "ghost_red_f4": [
+   768,
+   500,
+   18,
+   22
+  ],
+  "ghost_red_f5": [
+   816,
+   500,
+   18,
+   22
+  ],
+  "ghost_red_f6": [
+   864,
+   500,
+   18,
+   22
+  ],
+  "ghost_red_f7": [
+   912,
+   500,
+   18,
+   22
+  ],
+  "mage_blue_f0": [
+   960,
+   500,
+   11,
+   15
+  ],
+  "mage_blue_f1": [
+   1008,
+   500,
+   11,
+   15
+  ],
+  "mage_blue_f2": [
+   1056,
+   500,
+   11,
+   15
+  ],
+  "mage_blue_f3": [
+   1104,
+   500,
+   11,
+   15
+  ],
+  "mage_blue_f4": [
+   0,
+   550,
+   11,
+   15
+  ],
+  "mage_blue_f5": [
+   48,
+   550,
+   11,
+   15
+  ],
+  "mage_blue_f6": [
+   96,
+   550,
+   11,
+   15
+  ],
+  "mage_blue_f7": [
+   144,
+   550,
+   11,
+   15
+  ],
+  "mage_green_f0": [
+   192,
+   550,
+   11,
+   15
+  ],
+  "mage_green_f1": [
+   240,
+   550,
+   11,
+   15
+  ],
+  "mage_green_f2": [
+   288,
+   550,
+   11,
+   15
+  ],
+  "mage_green_f3": [
+   336,
+   550,
+   11,
+   15
+  ],
+  "mage_green_f4": [
+   384,
+   550,
+   11,
+   15
+  ],
+  "mage_green_f5": [
+   432,
+   550,
+   11,
+   15
+  ],
+  "mage_green_f6": [
+   480,
+   550,
+   11,
+   15
+  ],
+  "mage_green_f7": [
+   528,
+   550,
+   11,
+   15
+  ],
+  "mage_gold_f0": [
+   576,
+   550,
+   11,
+   15
+  ],
+  "mage_gold_f1": [
+   624,
+   550,
+   11,
+   15
+  ],
+  "mage_gold_f2": [
+   672,
+   550,
+   11,
+   15
+  ],
+  "mage_gold_f3": [
+   720,
+   550,
+   11,
+   15
+  ],
+  "mage_gold_f4": [
+   768,
+   550,
+   11,
+   15
+  ],
+  "mage_gold_f5": [
+   816,
+   550,
+   11,
+   15
+  ],
+  "mage_gold_f6": [
+   864,
+   550,
+   11,
+   15
+  ],
+  "mage_gold_f7": [
+   912,
+   550,
+   11,
+   15
+  ],
+  "mage_pink_f0": [
+   960,
+   550,
+   11,
+   15
+  ],
+  "mage_pink_f1": [
+   1008,
+   550,
+   11,
+   15
+  ],
+  "mage_pink_f2": [
+   1056,
+   550,
+   11,
+   15
+  ],
+  "mage_pink_f3": [
+   1104,
+   550,
+   11,
+   15
+  ],
+  "mage_pink_f4": [
+   0,
+   600,
+   11,
+   15
+  ],
+  "mage_pink_f5": [
+   48,
+   600,
+   11,
+   15
+  ],
+  "mage_pink_f6": [
+   96,
+   600,
+   11,
+   15
+  ],
+  "mage_pink_f7": [
+   144,
+   600,
+   11,
+   15
+  ],
+  "mage_purple_f0": [
+   192,
+   600,
+   11,
+   15
+  ],
+  "mage_purple_f1": [
+   240,
+   600,
+   11,
+   15
+  ],
+  "mage_purple_f2": [
+   288,
+   600,
+   11,
+   15
+  ],
+  "mage_purple_f3": [
+   336,
+   600,
+   11,
+   15
+  ],
+  "mage_purple_f4": [
+   384,
+   600,
+   11,
+   15
+  ],
+  "mage_purple_f5": [
+   432,
+   600,
+   11,
+   15
+  ],
+  "mage_purple_f6": [
+   480,
+   600,
+   11,
+   15
+  ],
+  "mage_purple_f7": [
+   528,
+   600,
+   11,
+   15
+  ],
+  "mage_darkpurple_f0": [
+   576,
+   600,
+   11,
+   15
+  ],
+  "mage_darkpurple_f1": [
+   624,
+   600,
+   11,
+   15
+  ],
+  "mage_darkpurple_f2": [
+   672,
+   600,
+   11,
+   15
+  ],
+  "mage_darkpurple_f3": [
+   720,
+   600,
+   11,
+   15
+  ],
+  "mage_darkpurple_f4": [
+   768,
+   600,
+   11,
+   15
+  ],
+  "mage_darkpurple_f5": [
+   816,
+   600,
+   11,
+   15
+  ],
+  "mage_darkpurple_f6": [
+   864,
+   600,
+   11,
+   15
+  ],
+  "mage_darkpurple_f7": [
+   912,
+   600,
+   11,
+   15
+  ],
+  "mage_red_f0": [
+   960,
+   600,
+   11,
+   15
+  ],
+  "mage_red_f1": [
+   1008,
+   600,
+   11,
+   15
+  ],
+  "mage_red_f2": [
+   1056,
+   600,
+   11,
+   15
+  ],
+  "mage_red_f3": [
+   1104,
+   600,
+   11,
+   15
+  ],
+  "mage_red_f4": [
+   0,
+   650,
+   11,
+   15
+  ],
+  "mage_red_f5": [
+   48,
+   650,
+   11,
+   15
+  ],
+  "mage_red_f6": [
+   96,
+   650,
+   11,
+   15
+  ],
+  "mage_red_f7": [
+   144,
+   650,
+   11,
+   15
+  ],
+  "moth_blue_f0": [
+   192,
+   650,
+   20,
+   22
+  ],
+  "moth_blue_f1": [
+   240,
+   650,
+   20,
+   22
+  ],
+  "moth_blue_f2": [
+   288,
+   650,
+   20,
+   22
+  ],
+  "moth_blue_f3": [
+   336,
+   650,
+   20,
+   22
+  ],
+  "moth_blue_f4": [
+   384,
+   650,
+   20,
+   22
+  ],
+  "moth_blue_f5": [
+   432,
+   650,
+   20,
+   22
+  ],
+  "moth_blue_f6": [
+   480,
+   650,
+   20,
+   22
+  ],
+  "moth_blue_f7": [
+   528,
+   650,
+   20,
+   22
+  ],
+  "moth_gold_f0": [
+   576,
+   650,
+   20,
+   22
+  ],
+  "moth_gold_f1": [
+   624,
+   650,
+   20,
+   22
+  ],
+  "moth_gold_f2": [
+   672,
+   650,
+   20,
+   22
+  ],
+  "moth_gold_f3": [
+   720,
+   650,
+   20,
+   22
+  ],
+  "moth_gold_f4": [
+   768,
+   650,
+   20,
+   22
+  ],
+  "moth_gold_f5": [
+   816,
+   650,
+   20,
+   22
+  ],
+  "moth_gold_f6": [
+   864,
+   650,
+   20,
+   22
+  ],
+  "moth_gold_f7": [
+   912,
+   650,
+   20,
+   22
+  ],
+  "moth_purple_f0": [
+   960,
+   650,
+   20,
+   22
+  ],
+  "moth_purple_f1": [
+   1008,
+   650,
+   20,
+   22
+  ],
+  "moth_purple_f2": [
+   1056,
+   650,
+   20,
+   22
+  ],
+  "moth_purple_f3": [
+   1104,
+   650,
+   20,
+   22
+  ],
+  "moth_purple_f4": [
+   0,
+   700,
+   20,
+   22
+  ],
+  "moth_purple_f5": [
+   48,
+   700,
+   20,
+   22
+  ],
+  "moth_purple_f6": [
+   96,
+   700,
+   20,
+   22
+  ],
+  "moth_purple_f7": [
+   144,
+   700,
+   20,
+   22
+  ],
+  "moth_red_f0": [
+   192,
+   700,
+   20,
+   22
+  ],
+  "moth_red_f1": [
+   240,
+   700,
+   20,
+   22
+  ],
+  "moth_red_f2": [
+   288,
+   700,
+   20,
+   22
+  ],
+  "moth_red_f3": [
+   336,
+   700,
+   20,
+   22
+  ],
+  "moth_red_f4": [
+   384,
+   700,
+   20,
+   22
+  ],
+  "moth_red_f5": [
+   432,
+   700,
+   20,
+   22
+  ],
+  "moth_red_f6": [
+   480,
+   700,
+   20,
+   22
+  ],
+  "moth_red_f7": [
+   528,
+   700,
+   20,
+   22
+  ],
+  "moth_winter_f0": [
+   576,
+   700,
+   20,
+   22
+  ],
+  "moth_winter_f1": [
+   624,
+   700,
+   20,
+   22
+  ],
+  "moth_winter_f2": [
+   672,
+   700,
+   20,
+   22
+  ],
+  "moth_winter_f3": [
+   720,
+   700,
+   20,
+   22
+  ],
+  "moth_winter_f4": [
+   768,
+   700,
+   20,
+   22
+  ],
+  "moth_winter_f5": [
+   816,
+   700,
+   20,
+   22
+  ],
+  "moth_winter_f6": [
+   864,
+   700,
+   20,
+   22
+  ],
+  "moth_winter_f7": [
+   912,
+   700,
+   20,
+   22
+  ]
+ },
+ "palette": [
+  "#000000",
+  "#f4efe6",
+  "#2b2b33",
+  "#8a8794",
+  "#3b3a4a",
+  "#f4efe6",
+  "#1f5fa8",
+  "#ffd166",
+  "#e8d5c0",
+  "#d9c1a6",
+  "#b08a63",
+  "#9c7752",
+  "#7a5230",
+  "#5e3d20",
+  "#4f9d5d",
+  "#2f6e3b",
+  "#d64545",
+  "#3b7dd8",
+  "#f2c14e",
+  "#8c5bd1",
+  "#2fa5a0",
+  "#ffffff",
+  "#1a1a1f",
+  "#e97fb0",
+  "#ef8d3b",
+  "#9a9aa8",
+  "#f5cba7",
+  "#bfe3ff",
+  "#c6fcfc",
+  "#2e2121",
+  "#56f294",
+  "#3d859e",
+  "#bf8040",
+  "#ffbf80",
+  "#804040",
+  "#7a5230",
+  "#b08a63",
+  "#f4efe6",
+  "#78383a",
+  "#ffee98",
+  "#ffdf40",
+  "#ffb61a",
+  "#358bf1",
+  "#88c8f0",
+  "#6c2548",
+  "#db3a3a",
+  "#f37064",
+  "#a32929",
+  "#8b2323",
+  "#bb202c",
+  "#c9e9ff",
+  "#6e334f",
+  "#ebbf60",
+  "#e98040",
+  "#eba946",
+  "#f8d088",
+  "#10a840",
+  "#304848",
+  "#3bb470",
+  "#236b67",
+  "#f8b674",
+  "#4b3d59",
+  "#f59c46",
+  "#fce6c6",
+  "#b592c6",
+  "#2b5555",
+  "#4ec8f5",
+  "#6d4945",
+  "#fbdc9b",
+  "#40bfbf",
+  "#f25656",
+  "#ffbd8c",
+  "#aa8055",
+  "#805555",
+  "#5b2e2e",
+  "#f05030",
+  "#23646b",
+  "#f8f0f8",
+  "#4282ce",
+  "#24506f",
+  "#bfbfbf",
+  "#404040",
+  "#286b5a",
+  "#08c850",
+  "#808080",
+  "#336983",
+  "#342835",
+  "#6b6b6b",
+  "#8080a0",
+  "#464074",
+  "#d1d1e6",
+  "#b8b8d9",
+  "#9494af",
+  "#495698",
+  "#dcf6ff",
+  "#b7f3ff",
+  "#bfeaff",
+  "#77ddff",
+  "#9fcae9",
+  "#3badff",
+  "#444979",
+  "#4b4b68",
+  "#7f7f98",
+  "#606080",
+  "#b0a3c7",
+  "#d7d7f2",
+  "#9c95c2",
+  "#5f7176",
+  "#beaaaa",
+  "#6759fc",
+  "#f2f2f2",
+  "#d6d6d6",
+  "#adadad",
+  "#c82715",
+  "#f5b179",
+  "#f87858",
+  "#7dca6a",
+  "#2b8055",
+  "#1880a8",
+  "#4befba",
+  "#c49fd0",
+  "#ff9cc6",
+  "#73429c",
+  "#3f396c",
+  "#7195ff",
+  "#4c60e6",
+  "#3232c7",
+  "#402546",
+  "#bfa58c",
+  "#30c46c",
+  "#d8c7b2",
+  "#954b26",
+  "#b56d3d",
+  "#d69a5e",
+  "#5f3456",
+  "#ff82d5",
+  "#ffaaee",
+  "#dc62c8",
+  "#41d493",
+  "#1ba449",
+  "#bd5070",
+  "#f8a8c8",
+  "#fbf0db",
+  "#e3c19f",
+  "#4038d8",
+  "#ffbb00",
+  "#b43c58",
+  "#39b64f",
+  "#81d261",
+  "#2baa55",
+  "#a24431",
+  "#e07800",
+  "#f7c352",
+  "#2d4d55",
+  "#c7ffb5",
+  "#70ff40",
+  "#54d827",
+  "#99abb6",
+  "#f7e7d6",
+  "#9c8237",
+  "#b69185",
+  "#4c6cb2",
+  "#a95454",
+  "#545400",
+  "#ffffff",
+  "#fffdfb",
+  "#d3a97d",
+  "#3d2c2c",
+  "#ae5d5d",
+  "#e8a850",
+  "#d89060",
+  "#2e8d59",
+  "#104943",
+  "#7bef58",
+  "#0b7d4b",
+  "#5a3b48",
+  "#ffefbf",
+  "#e9d598",
+  "#b5ff80",
+  "#2ad839",
+  "#613d39",
+  "#ffebac",
+  "#ac5733",
+  "#fef9ed",
+  "#dcb690",
+  "#6c90ce",
+  "#ffcff7",
+  "#c279b3",
+  "#acadf7",
+  "#795d96",
+  "#cda0e3",
+  "#625271",
+  "#ff8691",
+  "#a6316b",
+  "#63f7d2",
+  "#30808e",
+  "#67cba3",
+  "#43867b",
+  "#58d6ff",
+  "#48a8e7",
+  "#296db5",
+  "#e76290",
+  "#fb925b",
+  "#77f373",
+  "#a47aeb",
+  "#9070b1",
+  "#f8c56e",
+  "#40c0c0",
+  "#de97c6",
+  "#5070f8"
+ ],
+ "slots": [
+  "wall_l",
+  "wall_c",
+  "wall_r",
+  "shelf_l",
+  "shelf_r",
+  "table",
+  "floor_l",
+  "floor_r",
+  "rug",
+  "pet_head",
+  "pet_hand"
+ ],
+ "slot_names": [
+  "wall left",
+  "wall centre",
+  "wall right",
+  "shelf left",
+  "shelf right",
+  "table",
+  "floor left",
+  "floor right",
+  "rug",
+  "pet head",
+  "pet hand"
+ ],
+ "buckets": [
+  "space",
+  "animals",
+  "plants",
+  "earth",
+  "science",
+  "math",
+  "technology",
+  "tools",
+  "transport",
+  "geography",
+  "history",
+  "people",
+  "arts",
+  "music",
+  "stories",
+  "food",
+  "body",
+  "games"
+ ],
+ "decor": [
+  [
+   {
+    "name": "Moon crystal",
+    "slot": "shelf_l",
+    "frames": [
+     "decor_0_0"
+    ]
+   },
+   {
+    "name": "Sun poster",
+    "slot": "wall_l",
+    "frames": [
+     "decor_0_1"
+    ]
+   },
+   {
+    "name": "Sky crystal",
+    "slot": "floor_r",
+    "frames": [
+     "decor_0_2"
+    ]
+   }
+  ],
+  [
+   {
+    "name": "Pet bowl",
+    "slot": "table",
+    "frames": [
+     "decor_1_0"
+    ]
+   },
+   {
+    "name": "Cat poster",
+    "slot": "wall_r",
+    "frames": [
+     "decor_1_1"
+    ]
+   },
+   {
+    "name": "Slime friend",
+    "slot": "floor_l",
+    "frames": [
+     "decor_1_2_f0",
+     "decor_1_2_f1",
+     "decor_1_2_f2",
+     "decor_1_2_f3",
+     "decor_1_2_f4",
+     "decor_1_2_f5"
+    ]
+   }
+  ],
+  [
+   {
+    "name": "Sprout pot",
+    "slot": "shelf_r",
+    "frames": [
+     "decor_2_0"
+    ]
+   },
+   {
+    "name": "Flower pot",
+    "slot": "table",
+    "frames": [
+     "decor_2_1"
+    ]
+   },
+   {
+    "name": "Leafy bush",
+    "slot": "floor_l",
+    "frames": [
+     "decor_2_2"
+    ]
+   }
+  ],
+  [
+   {
+    "name": "Green gem",
+    "slot": "shelf_l",
+    "frames": [
+     "decor_3_0"
+    ]
+   },
+   {
+    "name": "Mushroom",
+    "slot": "table",
+    "frames": [
+     "decor_3_1"
+    ]
+   },
+   {
+    "name": "Old tree",
+    "slot": "floor_l",
+    "frames": [
+     "decor_3_2"
+    ]
+   }
+  ],
+  [
+   {
+    "name": "Blue vial",
+    "slot": "shelf_r",
+    "frames": [
+     "decor_4_0"
+    ]
+   },
+   {
+    "name": "Mixing bowl",
+    "slot": "table",
+    "frames": [
+     "decor_4_1"
+    ]
+   },
+   {
+    "name": "Cauldron",
+    "slot": "floor_r",
+    "frames": [
+     "decor_4_2"
+    ]
+   }
+  ],
+  [
+   {
+    "name": "Gold coin",
+    "slot": "shelf_l",
+    "frames": [
+     "decor_5_0"
+    ]
+   },
+   {
+    "name": "Gear poster",
+    "slot": "wall_c",
+    "frames": [
+     "decor_5_1"
+    ]
+   },
+   {
+    "name": "Wall clock",
+    "slot": "wall_l",
+    "frames": [
+     "decor_5_2"
+    ]
+   }
+  ],
+  [
+   {
+    "name": "Floppy disk",
+    "slot": "shelf_r",
+    "frames": [
+     "decor_6_0"
+    ]
+   },
+   {
+    "name": "Monitor",
+    "slot": "table",
+    "frames": [
+     "decor_6_1"
+    ]
+   },
+   {
+    "name": "Lamp post",
+    "slot": "floor_r",
+    "frames": [
+     "decor_6_2"
+    ]
+   }
+  ],
+  [
+   {
+    "name": "Wrench",
+    "slot": "pet_hand",
+    "frames": [
+     "decor_7_0"
+    ]
+   },
+   {
+    "name": "Tool poster",
+    "slot": "wall_r",
+    "frames": [
+     "decor_7_1"
+    ]
+   },
+   {
+    "name": "Workbench",
+    "slot": "floor_l",
+    "frames": [
+     "decor_7_2"
+    ]
+   }
+  ],
+  [
+   {
+    "name": "Toy car",
+    "slot": "shelf_l",
+    "frames": [
+     "decor_8_0"
+    ]
+   },
+   {
+    "name": "Suitcase",
+    "slot": "floor_r",
+    "frames": [
+     "decor_8_1"
+    ]
+   },
+   {
+    "name": "Travel chest",
+    "slot": "floor_l",
+    "frames": [
+     "decor_8_2"
+    ]
+   }
+  ],
+  [
+   {
+    "name": "Postcard",
+    "slot": "wall_l",
+    "frames": [
+     "decor_9_0"
+    ]
+   },
+   {
+    "name": "Blue vase",
+    "slot": "table",
+    "frames": [
+     "decor_9_1"
+    ]
+   },
+   {
+    "name": "Red crystal",
+    "slot": "floor_r",
+    "frames": [
+     "decor_9_2"
+    ]
+   }
+  ],
+  [
+   {
+    "name": "Scroll",
+    "slot": "shelf_r",
+    "frames": [
+     "decor_10_0"
+    ]
+   },
+   {
+    "name": "Treasure chest",
+    "slot": "table",
+    "frames": [
+     "decor_10_1"
+    ]
+   },
+   {
+    "name": "Grandfather clock",
+    "slot": "floor_r",
+    "frames": [
+     "decor_10_2"
+    ]
+   }
+  ],
+  [
+   {
+    "name": "Teacup shelf",
+    "slot": "wall_c",
+    "frames": [
+     "decor_11_0"
+    ]
+   },
+   {
+    "name": "Portrait",
+    "slot": "wall_r",
+    "frames": [
+     "decor_11_1"
+    ]
+   },
+   {
+    "name": "Red sofa",
+    "slot": "floor_l",
+    "frames": [
+     "decor_11_2"
+    ]
+   }
+  ],
+  [
+   {
+    "name": "Paint brush",
+    "slot": "pet_hand",
+    "frames": [
+     "decor_12_0"
+    ]
+   },
+   {
+    "name": "Flower poster",
+    "slot": "wall_l",
+    "frames": [
+     "decor_12_1"
+    ]
+   },
+   {
+    "name": "Pink rug",
+    "slot": "rug",
+    "frames": [
+     "decor_12_2"
+    ]
+   }
+  ],
+  [
+   {
+    "name": "Music notes",
+    "slot": "shelf_l",
+    "frames": [
+     "decor_13_0"
+    ]
+   },
+   {
+    "name": "Microphone",
+    "slot": "table",
+    "frames": [
+     "decor_13_1"
+    ]
+   },
+   {
+    "name": "Piano",
+    "slot": "floor_l",
+    "frames": [
+     "decor_13_2"
+    ]
+   }
+  ],
+  [
+   {
+    "name": "Open book",
+    "slot": "shelf_r",
+    "frames": [
+     "decor_14_0"
+    ]
+   },
+   {
+    "name": "Candle",
+    "slot": "table",
+    "frames": [
+     "decor_14_1"
+    ]
+   },
+   {
+    "name": "Bookshelf",
+    "slot": "floor_r",
+    "frames": [
+     "decor_14_2"
+    ]
+   }
+  ],
+  [
+   {
+    "name": "Chili",
+    "slot": "shelf_l",
+    "frames": [
+     "decor_15_0"
+    ]
+   },
+   {
+    "name": "Cooking pot",
+    "slot": "table",
+    "frames": [
+     "decor_15_1"
+    ]
+   },
+   {
+    "name": "Pumpkin",
+    "slot": "floor_l",
+    "frames": [
+     "decor_15_2"
+    ]
+   }
+  ],
+  [
+   {
+    "name": "Medicine",
+    "slot": "shelf_r",
+    "frames": [
+     "decor_16_0"
+    ]
+   },
+   {
+    "name": "Eye chart",
+    "slot": "wall_c",
+    "frames": [
+     "decor_16_1"
+    ]
+   },
+   {
+    "name": "Bed",
+    "slot": "floor_r",
+    "frames": [
+     "decor_16_2"
+    ]
+   }
+  ],
+  [
+   {
+    "name": "Gamepad",
+    "slot": "pet_hand",
+    "frames": [
+     "decor_17_0"
+    ]
+   },
+   {
+    "name": "Trophy",
+    "slot": "shelf_l",
+    "frames": [
+     "decor_17_1"
+    ]
+   },
+   {
+    "name": "Gold rug",
+    "slot": "rug",
+    "frames": [
+     "decor_17_2"
+    ]
+   }
+  ]
+ ],
+ "base": {
+  "wall": "base_wall",
+  "window": "base_window",
+  "wall_bottom": "base_wall_bottom",
+  "floor": "base_floor",
+  "shelf_plank": "base_shelf_plank",
+  "bookcase": "base_bookcase",
+  "table": "base_table",
+  "rug_green": "base_rug_green",
+  "icon_food": "base_icon_food",
+  "icon_book": "base_icon_book",
+  "icon_battery": "base_icon_battery",
+  "icon_sleep": "base_icon_sleep",
+  "icon_plug": "base_icon_plug",
+  "icon_gear": "base_icon_gear",
+  "icon_search": "base_icon_search",
+  "icon_home": "base_icon_home",
+  "icon_info": "base_icon_info",
+  "icon_lock": "base_icon_lock",
+  "icon_download": "base_icon_download"
+ },
+ "eggs": [
+  "egg_0",
+  "egg_1",
+  "egg_2",
+  "egg_3",
+  "egg_4",
+  "egg_5",
+  "egg_6",
+  "egg_7",
+  "egg_8",
+  "egg_9",
+  "egg_10",
+  "egg_11",
+  "egg_12",
+  "egg_13"
+ ],
+ "species": [
+  {
+   "name": "Slime",
+   "colours": [
+    {
+     "name": "gold",
+     "frames": [
+      "slime_gold_f0",
+      "slime_gold_f1",
+      "slime_gold_f2",
+      "slime_gold_f3",
+      "slime_gold_f4",
+      "slime_gold_f5",
+      "slime_gold_f6",
+      "slime_gold_f7"
+     ]
+    },
+    {
+     "name": "green",
+     "frames": [
+      "slime_green_f0",
+      "slime_green_f1",
+      "slime_green_f2",
+      "slime_green_f3",
+      "slime_green_f4",
+      "slime_green_f5",
+      "slime_green_f6",
+      "slime_green_f7"
+     ]
+    },
+    {
+     "name": "lightblue",
+     "frames": [
+      "slime_lightblue_f0",
+      "slime_lightblue_f1",
+      "slime_lightblue_f2",
+      "slime_lightblue_f3",
+      "slime_lightblue_f4",
+      "slime_lightblue_f5",
+      "slime_lightblue_f6",
+      "slime_lightblue_f7"
+     ]
+    },
+    {
+     "name": "pink",
+     "frames": [
+      "slime_pink_f0",
+      "slime_pink_f1",
+      "slime_pink_f2",
+      "slime_pink_f3",
+      "slime_pink_f4",
+      "slime_pink_f5",
+      "slime_pink_f6",
+      "slime_pink_f7"
+     ]
+    },
+    {
+     "name": "purple",
+     "frames": [
+      "slime_purple_f0",
+      "slime_purple_f1",
+      "slime_purple_f2",
+      "slime_purple_f3",
+      "slime_purple_f4",
+      "slime_purple_f5",
+      "slime_purple_f6",
+      "slime_purple_f7"
+     ]
+    },
+    {
+     "name": "violet",
+     "frames": [
+      "slime_violet_f0",
+      "slime_violet_f1",
+      "slime_violet_f2",
+      "slime_violet_f3",
+      "slime_violet_f4",
+      "slime_violet_f5",
+      "slime_violet_f6",
+      "slime_violet_f7"
+     ]
+    },
+    {
+     "name": "red",
+     "frames": [
+      "slime_red_f0",
+      "slime_red_f1",
+      "slime_red_f2",
+      "slime_red_f3",
+      "slime_red_f4",
+      "slime_red_f5",
+      "slime_red_f6",
+      "slime_red_f7"
+     ]
+    },
+    {
+     "name": "aquamarine",
+     "frames": [
+      "slime_aquamarine_f0",
+      "slime_aquamarine_f1",
+      "slime_aquamarine_f2",
+      "slime_aquamarine_f3",
+      "slime_aquamarine_f4",
+      "slime_aquamarine_f5",
+      "slime_aquamarine_f6",
+      "slime_aquamarine_f7"
+     ]
+    },
+    {
+     "name": "palegreen",
+     "frames": [
+      "slime_palegreen_f0",
+      "slime_palegreen_f1",
+      "slime_palegreen_f2",
+      "slime_palegreen_f3",
+      "slime_palegreen_f4",
+      "slime_palegreen_f5",
+      "slime_palegreen_f6",
+      "slime_palegreen_f7"
+     ]
+    },
+    {
+     "name": "blue",
+     "frames": [
+      "slime_blue_f0",
+      "slime_blue_f1",
+      "slime_blue_f2",
+      "slime_blue_f3",
+      "slime_blue_f4",
+      "slime_blue_f5",
+      "slime_blue_f6",
+      "slime_blue_f7"
+     ]
+    },
+    {
+     "name": "darkblue",
+     "frames": [
+      "slime_darkblue_f0",
+      "slime_darkblue_f1",
+      "slime_darkblue_f2",
+      "slime_darkblue_f3",
+      "slime_darkblue_f4",
+      "slime_darkblue_f5",
+      "slime_darkblue_f6",
+      "slime_darkblue_f7"
+     ]
+    },
+    {
+     "name": "maroon",
+     "frames": [
+      "slime_maroon_f0",
+      "slime_maroon_f1",
+      "slime_maroon_f2",
+      "slime_maroon_f3",
+      "slime_maroon_f4",
+      "slime_maroon_f5",
+      "slime_maroon_f6",
+      "slime_maroon_f7"
+     ]
+    },
+    {
+     "name": "orange",
+     "frames": [
+      "slime_orange_f0",
+      "slime_orange_f1",
+      "slime_orange_f2",
+      "slime_orange_f3",
+      "slime_orange_f4",
+      "slime_orange_f5",
+      "slime_orange_f6",
+      "slime_orange_f7"
+     ]
+    },
+    {
+     "name": "bluegreen",
+     "frames": [
+      "slime_bluegreen_f0",
+      "slime_bluegreen_f1",
+      "slime_bluegreen_f2",
+      "slime_bluegreen_f3",
+      "slime_bluegreen_f4",
+      "slime_bluegreen_f5",
+      "slime_bluegreen_f6",
+      "slime_bluegreen_f7"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Ghost",
+   "colours": [
+    {
+     "name": "white",
+     "frames": [
+      "ghost_white_f0",
+      "ghost_white_f1",
+      "ghost_white_f2",
+      "ghost_white_f3",
+      "ghost_white_f4",
+      "ghost_white_f5",
+      "ghost_white_f6",
+      "ghost_white_f7"
+     ]
+    },
+    {
+     "name": "blue",
+     "frames": [
+      "ghost_blue_f0",
+      "ghost_blue_f1",
+      "ghost_blue_f2",
+      "ghost_blue_f3",
+      "ghost_blue_f4",
+      "ghost_blue_f5",
+      "ghost_blue_f6",
+      "ghost_blue_f7"
+     ]
+    },
+    {
+     "name": "lightblue",
+     "frames": [
+      "ghost_lightblue_f0",
+      "ghost_lightblue_f1",
+      "ghost_lightblue_f2",
+      "ghost_lightblue_f3",
+      "ghost_lightblue_f4",
+      "ghost_lightblue_f5",
+      "ghost_lightblue_f6",
+      "ghost_lightblue_f7"
+     ]
+    },
+    {
+     "name": "green",
+     "frames": [
+      "ghost_green_f0",
+      "ghost_green_f1",
+      "ghost_green_f2",
+      "ghost_green_f3",
+      "ghost_green_f4",
+      "ghost_green_f5",
+      "ghost_green_f6",
+      "ghost_green_f7"
+     ]
+    },
+    {
+     "name": "gold",
+     "frames": [
+      "ghost_gold_f0",
+      "ghost_gold_f1",
+      "ghost_gold_f2",
+      "ghost_gold_f3",
+      "ghost_gold_f4",
+      "ghost_gold_f5",
+      "ghost_gold_f6",
+      "ghost_gold_f7"
+     ]
+    },
+    {
+     "name": "purple",
+     "frames": [
+      "ghost_purple_f0",
+      "ghost_purple_f1",
+      "ghost_purple_f2",
+      "ghost_purple_f3",
+      "ghost_purple_f4",
+      "ghost_purple_f5",
+      "ghost_purple_f6",
+      "ghost_purple_f7"
+     ]
+    },
+    {
+     "name": "red",
+     "frames": [
+      "ghost_red_f0",
+      "ghost_red_f1",
+      "ghost_red_f2",
+      "ghost_red_f3",
+      "ghost_red_f4",
+      "ghost_red_f5",
+      "ghost_red_f6",
+      "ghost_red_f7"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Mage",
+   "colours": [
+    {
+     "name": "blue",
+     "frames": [
+      "mage_blue_f0",
+      "mage_blue_f1",
+      "mage_blue_f2",
+      "mage_blue_f3",
+      "mage_blue_f4",
+      "mage_blue_f5",
+      "mage_blue_f6",
+      "mage_blue_f7"
+     ]
+    },
+    {
+     "name": "green",
+     "frames": [
+      "mage_green_f0",
+      "mage_green_f1",
+      "mage_green_f2",
+      "mage_green_f3",
+      "mage_green_f4",
+      "mage_green_f5",
+      "mage_green_f6",
+      "mage_green_f7"
+     ]
+    },
+    {
+     "name": "gold",
+     "frames": [
+      "mage_gold_f0",
+      "mage_gold_f1",
+      "mage_gold_f2",
+      "mage_gold_f3",
+      "mage_gold_f4",
+      "mage_gold_f5",
+      "mage_gold_f6",
+      "mage_gold_f7"
+     ]
+    },
+    {
+     "name": "pink",
+     "frames": [
+      "mage_pink_f0",
+      "mage_pink_f1",
+      "mage_pink_f2",
+      "mage_pink_f3",
+      "mage_pink_f4",
+      "mage_pink_f5",
+      "mage_pink_f6",
+      "mage_pink_f7"
+     ]
+    },
+    {
+     "name": "purple",
+     "frames": [
+      "mage_purple_f0",
+      "mage_purple_f1",
+      "mage_purple_f2",
+      "mage_purple_f3",
+      "mage_purple_f4",
+      "mage_purple_f5",
+      "mage_purple_f6",
+      "mage_purple_f7"
+     ]
+    },
+    {
+     "name": "darkpurple",
+     "frames": [
+      "mage_darkpurple_f0",
+      "mage_darkpurple_f1",
+      "mage_darkpurple_f2",
+      "mage_darkpurple_f3",
+      "mage_darkpurple_f4",
+      "mage_darkpurple_f5",
+      "mage_darkpurple_f6",
+      "mage_darkpurple_f7"
+     ]
+    },
+    {
+     "name": "red",
+     "frames": [
+      "mage_red_f0",
+      "mage_red_f1",
+      "mage_red_f2",
+      "mage_red_f3",
+      "mage_red_f4",
+      "mage_red_f5",
+      "mage_red_f6",
+      "mage_red_f7"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Moth",
+   "colours": [
+    {
+     "name": "blue",
+     "frames": [
+      "moth_blue_f0",
+      "moth_blue_f1",
+      "moth_blue_f2",
+      "moth_blue_f3",
+      "moth_blue_f4",
+      "moth_blue_f5",
+      "moth_blue_f6",
+      "moth_blue_f7"
+     ]
+    },
+    {
+     "name": "gold",
+     "frames": [
+      "moth_gold_f0",
+      "moth_gold_f1",
+      "moth_gold_f2",
+      "moth_gold_f3",
+      "moth_gold_f4",
+      "moth_gold_f5",
+      "moth_gold_f6",
+      "moth_gold_f7"
+     ]
+    },
+    {
+     "name": "purple",
+     "frames": [
+      "moth_purple_f0",
+      "moth_purple_f1",
+      "moth_purple_f2",
+      "moth_purple_f3",
+      "moth_purple_f4",
+      "moth_purple_f5",
+      "moth_purple_f6",
+      "moth_purple_f7"
+     ]
+    },
+    {
+     "name": "red",
+     "frames": [
+      "moth_red_f0",
+      "moth_red_f1",
+      "moth_red_f2",
+      "moth_red_f3",
+      "moth_red_f4",
+      "moth_red_f5",
+      "moth_red_f6",
+      "moth_red_f7"
+     ]
+    },
+    {
+     "name": "winter",
+     "frames": [
+      "moth_winter_f0",
+      "moth_winter_f1",
+      "moth_winter_f2",
+      "moth_winter_f3",
+      "moth_winter_f4",
+      "moth_winter_f5",
+      "moth_winter_f6",
+      "moth_winter_f7"
+     ]
+    }
+   ]
+  }
+ ]
+}
