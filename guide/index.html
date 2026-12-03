@@ -7,7 +7,7 @@
  table { border-collapse: collapse; margin: 10px 0 } th, td { border:1px solid #d9c1a6; padding:6px 8px; text-align:left; vertical-align:top; font-size:14px } th { background:#e8d5c0 }
  h1 { font-size:26px } h2 { font-size:20px; margin-top:28px } h3 { font-size:16px }
 </style></head><body>
-<nav class="topnav"><a href="../">Loader</a><a href="../emulator/">Emulator</a><a href="./" class="on">Guide</a></nav>
+<nav class="topnav"><a href="../">Loader</a><a href="../emulator/">Emulator</a><a href="../guide/" class="on">Guide</a><a href="../credits/" class="">Credits</a></nav>
 <main><h1>WikiPet kit: assembly and instruction guide</h1>
 <p>WikiPet is a pocket pet that eats Wikipedia. It holds packs of Simple English Wikipedia articles in its own memory, with no internet. You feed it by reading. Every article you finish gives it food and, over time, unlocks decorations for its room: a moon crystal after three space articles, a cauldron after twenty-five science articles, and so on. New article packs go on over USB from the WikiPet web page.</p>
 <p>This guide covers the kit (carrier v1), the build, first start, and daily use.</p>
@@ -50,18 +50,19 @@
 <li>Slide the power switch to <b>ON</b> (toward the arrow). Nothing happens yet if the XIAO is blank. That is normal.</li>
 <li>Plug the USB-C cable into the XIAO and your computer. Open the WikiPet page in Chrome and click <b>Flash firmware</b>. (If the pet does not show up, unplug, hold <b>B</b>, plug in while holding, release.)</li>
 <li>When it restarts you see the <b>WikiPet</b> boot screen. Press <b>A</b>.</li>
-<li>Hatch your pet: up/down pick a row, left/right change it. <b>Kind</b> is the species (Slime, Ghost, Mage, Moth), <b>Colour</b> depends on the kind, <b>Name</b> is from a short list. <b>A</b> hatches.</li>
+<li>Hatch your pet: up/down pick a row, left/right change it. <b>Kind</b> is the species (Slime, Ghost, Mage, Moth, Duck), <b>Colour</b> depends on the kind, <b>Name</b> is from a short list. <b>A</b> hatches.</li>
 <li>Back on the web page click <b>Connect WikiPet</b> and install the <b>Core pack</b>. The page also sets the pet's clock.</li>
 <li>Unplug. The pet is alive.</li>
 </ol>
 <p>If the screen stays dark: check the slide switch, then that the display header is in the right holes, then the JP1/JP2 note above.</p>
 <h2>4. Using WikiPet</h2>
-<table><tr><th>Button</th><th>In the room</th><th>In a list</th><th>While reading</th></tr><tr><td>UP</td><td>open the library (pick a topic, then an article)</td><td>move up</td><td>scroll up</td></tr><tr><td>DOWN</td><td>open the closet</td><td>move down</td><td>scroll down; past the end, step through Related</td></tr><tr><td>LEFT / RIGHT</td><td></td><td>jump 8 rows</td><td></td></tr><tr><td>A</td><td>talk to the pet</td><td>select</td><td>open the highlighted related article</td></tr><tr><td>B</td><td>menu</td><td>back</td><td>back to the list you came from</td></tr></table>
+<table><tr><th>Button</th><th>In the room</th><th>In a list</th><th>While reading</th></tr><tr><td>UP</td><td>open the library (pick a pack, then an article)</td><td>move up</td><td>scroll up</td></tr><tr><td>DOWN</td><td>open the closet</td><td>move down</td><td>scroll down; past the end, step through Related</td></tr><tr><td>LEFT / RIGHT</td><td></td><td>jump 8 rows</td><td></td></tr><tr><td>A</td><td>talk to the pet</td><td>select</td><td>open the highlighted related article</td></tr><tr><td>B</td><td>menu</td><td>back</td><td>back to the list you came from</td></tr></table>
 <ul>
 <li><b>Food bar</b> (top right, five squares). Each finished article is +2. The pet loses one point every three hours. At two or below it looks sad and asks for an article. It never dies; it just sulks.</li>
 <li><b>Pick for me</b> (first item in the menu) is the easiest way to read: the pet picks an unread article linked from the last one you read, and when those run out it moves to the topic you have read least. The toast says why it chose that one.</li>
 <li><b>A read counts</b> when you have had the article open for 45 seconds or scrolled 60 % of it. Each article counts once. 15 reads a day count toward decorations; reads after that still feed the pet.</li>
 <li><b>Decorations</b>: 18 topics (space, animals, plants, earth, science, math, technology, tools, transport, geography, history, people, arts, music, stories, food, body, games). 3, 10 and 25 reads in a topic unlock its three items. New items auto-place in an empty slot; the <b>Closet</b> lets you swap what is shown in each slot and on the pet.</li>
+<li><b>Your pet talks back</b>: when you come back to the room after a read it reacts, and when a read unlocks a decoration it announces the new item and cheers you on. Press <b>A</b> in the room any time to hear what it is thinking (hints about the menu, how close the next decoration is, its favourite topic).</li>
 <li><b>Search</b>: pick letters with the D-pad, <b>A</b> adds a letter, <b>B</b> deletes. Press DOWN past the last row to reach results.</li>
 <li><b>Sleep</b>: 90 seconds idle and it sleeps. DOWN, LEFT or RIGHT wakes it.</li>
 <li><b>Charging</b>: plug in USB-C with the switch <b>ON</b> (the charger is on the XIAO and sits behind the switch). The XIAO ESP32C3 has no charge light; the loader page shows the battery voltage. From empty, charging takes about two hours at the XIAO's rate.</li>

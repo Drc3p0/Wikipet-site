@@ -2136,6 +2136,54 @@
    700,
    20,
    22
+  ],
+  "duck_white_f0": [
+   960,
+   700,
+   23,
+   28
+  ],
+  "duck_white_f1": [
+   1008,
+   700,
+   23,
+   28
+  ],
+  "duck_yellow_f0": [
+   1056,
+   700,
+   23,
+   28
+  ],
+  "duck_yellow_f1": [
+   1104,
+   700,
+   23,
+   28
+  ],
+  "duck_grey_f0": [
+   0,
+   750,
+   23,
+   28
+  ],
+  "duck_grey_f1": [
+   48,
+   750,
+   23,
+   28
+  ],
+  "duck_brown_f0": [
+   96,
+   750,
+   23,
+   28
+  ],
+  "duck_brown_f1": [
+   144,
+   750,
+   23,
+   28
   ]
  },
  "palette": [
@@ -2348,7 +2396,14 @@
   "#f8c56e",
   "#40c0c0",
   "#de97c6",
-  "#5070f8"
+  "#5070f8",
+  "#171818",
+  "#f0f0f0",
+  "#ecb187",
+  "#aa6738",
+  "#f0c94d",
+  "#9aa5b8",
+  "#a57245"
  ],
  "slots": [
   "wall_l",
@@ -2857,6 +2912,7 @@
  "species": [
   {
    "name": "Slime",
+   "scale": 3,
    "colours": [
     {
      "name": "gold",
@@ -3044,6 +3100,7 @@
   },
   {
    "name": "Ghost",
+   "scale": 3,
    "colours": [
     {
      "name": "white",
@@ -3140,6 +3197,7 @@
   },
   {
    "name": "Mage",
+   "scale": 3,
    "colours": [
     {
      "name": "blue",
@@ -3236,6 +3294,7 @@
   },
   {
    "name": "Moth",
+   "scale": 3,
    "colours": [
     {
      "name": "blue",
@@ -3300,6 +3359,40 @@
       "moth_winter_f5",
       "moth_winter_f6",
       "moth_winter_f7"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Duck",
+   "scale": 2,
+   "colours": [
+    {
+     "name": "white",
+     "frames": [
+      "duck_white_f0",
+      "duck_white_f1"
+     ]
+    },
+    {
+     "name": "yellow",
+     "frames": [
+      "duck_yellow_f0",
+      "duck_yellow_f1"
+     ]
+    },
+    {
+     "name": "grey",
+     "frames": [
+      "duck_grey_f0",
+      "duck_grey_f1"
+     ]
+    },
+    {
+     "name": "brown",
+     "frames": [
+      "duck_brown_f0",
+      "duck_brown_f1"
      ]
     }
    ]

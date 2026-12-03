@@ -141,12 +141,13 @@ let frame = 0;
 function speciesOf(pet) { return ASSETS.species[pet.species] || ASSETS.species[0]; }
 function petFrames(pet) { const sp = speciesOf(pet); return (sp.colours[pet.colour] || sp.colours[0]).frames; }
 function drawPet(cx, by, pet, mood, overlays = true) {
-  const fr = petFrames(pet);
+  const fr = petFrames(pet); const sp = speciesOf(pet);
   const f = mood === 'sad' ? fr[0] : mood === 'happy' ? fr[(frame / 3 | 0) % fr.length] : fr[(frame / 6 | 0) % fr.length];
   const bob = mood === 'happy' && ((frame / 3 | 0) % 2) ? -4 : 0;
-  spriteAt(f, cx, by + bob, 3);
+  const sc = sp.scale || 3;
+  spriteAt(f, cx, by + bob, sc);
   if (mood === 'sad') text('...', cx + 22, by - 60, PAL.ink);
-  if (overlays) { const hand = equippedFrames('pet_hand'); if (hand) { const im = IMG[f]; spriteAt(animFrame(hand, 6), cx - im.width * 3 / 2 - 18, by - 2, 2); } }
+  if (overlays) { const hand = equippedFrames('pet_hand'); if (hand) { const im = IMG[f]; spriteAt(animFrame(hand, 6), cx - im.width * sc / 2 - 18, by - 2, 2); } }
 }
 
 // ---------- screens ----------
@@ -169,14 +170,32 @@ function sayTalk() {
   let best = null;
   for (const b of BUCKETS) { const c = S.counters[b] || 0; if (!c) continue; for (let t = 0; t < TIERS.length; t++) if (c < TIERS[t]) { const need = TIERS[t] - c; if (!best || need < best.need) best = { b, t, need }; break; } }
   const r = Math.random() * 3 | 0;
-  if (best && r !== 2) { SAY.pages = [[`${best.need} more ${best.b.slice(0, 9)} read${best.need === 1 ? '' : 's'}`, `and I get a ${DECOR[best.b][best.t][0].slice(0, 6)}!`]]; return; }
+  if (best && r !== 2) { SAY.pages = [[`${best.need} more ${best.b.slice(0, 11)}`, `read${best.need === 1 ? '' : 's'}: ${DECOR[best.b][best.t][0].slice(0, 11)}!`]]; return; }
   const CHAT = [['Try Pick for me', 'in the B menu!'], ["I'm happy! Read", 'me more sometime.'], ['Every article', 'makes me smarter.'], ['Did you know? I', 'remember all I read'],
     ['My room fills up', 'with what we learn'], ['New packs come in', 'through the USB.'], ['I dream about', 'the last article.'], ['Reading at night', 'is my favourite.'],
-    ['Ask me again, I', 'always have ideas'], ['Thanks for the', 'pets! Now a story?']];
+    ['Ask me again, I', 'always have ideas'], ['Thanks for the', 'pets! Now a story?'],
+    ['Which topic is', 'your favourite?'], ['Facts are snacks.', 'Feed me a big one!'], ['I wonder what we', 'will learn today.'], ['The Closet lets', 'you move my stuff'],
+    ['Stats shows how', 'much we have read'], ['Search finds any', 'article by name.'], ['At the end of an', 'article, press v'], ['I like it when', 'you read slowly.'],
+    ['Is it bedtime?', 'One more article?'], ['Tell a friend what', 'you learned today'], ['Some articles are', 'linked. Follow one'], ['I was tiny once.', 'Look at me now!'],
+    ['The more you read', 'the more I decorate']];
   let fav = null; for (const b of BUCKETS) if ((S.counters[b] || 0) > 0 && (!fav || S.counters[b] > S.counters[fav])) fav = b;
   if (fav && Math.random() < 0.25) { SAY.pages = [[`I love ${fav.slice(0, 11)}!`, 'Tell me more?']]; return; }
   if (S.totalReads >= 10 && Math.random() < 0.25) { SAY.pages = [['Look how far we', 'have come:'], [`${S.totalReads} articles read!`, 'You are the best.']]; return; }
   SAY.pages = [CHAT[Math.random() * CHAT.length | 0]];
+}
+// back in the room after reading: announce new decorations with praise, or just react to the article
+let newKeys = [], reactBucket = null;
+const PRAISE = [['Wow, you are a', 'great reader!'], ['Look what reading', 'earned us!'], ['Learning looks', 'good on this wall'], ['Every article', 'builds our home.'], ['You did that.', 'I just live here!'], ['Keep reading and', 'the room grows.']];
+const REACT = [['That was a good', 'one. Thank you!'], ['Mmm, tasty facts.', 'More like that?'], ['I did not know', 'that before!'], ['My brain feels', 'bigger already.'], ['Reading time is', 'the best time.'],
+  ['You read, I grow.', 'Great team.'], ['Can we do another', 'one like that?'], ['I will dream', 'about that one.'], ['Nice! That makes', 'me happy.'], ['Full belly and a', 'full head. Yes!']];
+function goRoom(extra) {
+  screen = 'room'; ctx = Object.assign({}, extra || {});
+  if (newKeys.length) {
+    SAY.i = 0; SAY.pages = newKeys.slice(0, 3).map(k => { const [b, t] = k.split(':'); return [`New: ${DECOR[b][+t][0].slice(0, 14)}!`, `from ${b.slice(0, 13)}`]; });
+    SAY.pages.push(PRAISE[Math.random() * PRAISE.length | 0]); newKeys = []; reactBucket = null; ctx.happyUntil = Date.now() + 6000;
+  } else if (reactBucket) {
+    SAY.i = 0; SAY.pages = [Math.random() < 0.5 ? ['That was great.', `More ${reactBucket.slice(0, 13)}?`] : REACT[Math.random() * REACT.length | 0]]; reactBucket = null;
+  }
 }
 function dottedBox(x, y, w, h) { for (let i = 0; i < w; i += 4) { rect(x + i, y, 2, 2, PAL.dim); rect(x + i, y + h - 2, 2, 2, PAL.dim); } for (let j = 0; j < h; j += 4) { rect(x, y + j, 2, 2, PAL.dim); rect(x + w - 2, y + j, 2, 2, PAL.dim); } }
 function drawRoom() {
@@ -274,7 +293,7 @@ function drawReader() {
   if (!ctx.counted && !S.readIds[a.id]) {
     const t = Date.now() - ctx.opened;
     if (t >= READ_QUALIFY_MS || prog >= READ_QUALIFY_SCROLL) {
-      ctx.counted = true; const newly = qualifyRead(a);
+      ctx.counted = true; const newly = qualifyRead(a); newKeys.push(...newly); reactBucket = a.bucket;
       showToast(newly.length ? 'New: ' + DECOR[newly[0].split(':')[0]][+newly[0].split(':')[1]][0] + '!' : 'Yum! +' + RULES.foodPerRead + ' food', 2200);
       ctx.happyUntil = Date.now() + 4000;
     }
@@ -379,7 +398,7 @@ function draw() {
     case 'hatch': drawHatch(); break;
     case 'room': drawRoom(); break;
     case 'menu': drawList('Menu', menuItems(), ctx.sel, 'A select   B back'); break;
-    case 'topics': drawList('Library', ctx.rows, ctx.sel, 'A open   B back', (b, i, y) => { const all = allArticles().filter(a => b === null || a.bucket === b); const rd = all.filter(a => S.readIds[a.id]).length; text(topicLabel(b).slice(0, 11), MARGIN + 6, y, rd === all.length ? PAL.dim : PAL.ink); text(rd + '/' + all.length, W - MARGIN - 4, y, PAL.dim, 'right'); }); break;
+    case 'topics': drawList('Library', ctx.rows, ctx.sel, 'A open   B back', (b, i, y) => { const all = allArticles().filter(a => b === null || a.pack === b); const rd = all.filter(a => S.readIds[a.id]).length; text(topicLabel(b).slice(0, 13), MARGIN + 6, y, rd === all.length ? PAL.dim : PAL.ink); text(rd + '/' + all.length, W - MARGIN - 4, y, PAL.dim, 'right'); }); break;
     case 'library': drawList((ctx.bucket === null ? 'All' : topicLabel(ctx.bucket).slice(0, 12)) + ' (' + ctx.items.length + ')', ctx.items, ctx.sel, 'A read   B back', (a, i, y) => { text((S.readIds[a.id] ? '* ' : '  ') + a.title, MARGIN, y, S.readIds[a.id] ? PAL.dim : PAL.ink); }); break;
     case 'reader': drawReader(); break;
     case 'search': drawSearch(); break;
@@ -396,7 +415,7 @@ function draw() {
 // ---------- input ----------
 function press(btn) {
   const now = Date.now();
-  if (screen === 'boot') { if (btn === 'A') { if (S.pet) screen = 'room'; else { screen = 'hatch'; ctx = { row: 0, pet: { name: NAMES[0], species: 0, colour: 0 } }; } } return; }
+  if (screen === 'boot') { if (btn === 'A') { if (S.pet) goRoom(); else { screen = 'hatch'; ctx = { row: 0, pet: { name: NAMES[0], species: 0, colour: 0 } }; } } return; }
   if (screen === 'hatch') {
     const p = ctx.pet;
     if (btn === 'U') ctx.row = (ctx.row + 2) % 3; if (btn === 'D') ctx.row = (ctx.row + 1) % 3;
@@ -420,7 +439,7 @@ function press(btn) {
   if (screen === 'menu') {
     const n = menuItems().length;
     if (btn === 'U') ctx.sel = (ctx.sel + n - 1) % n; if (btn === 'D') ctx.sel = (ctx.sel + 1) % n;
-    if (btn === 'B') { screen = 'room'; ctx = {}; }
+    if (btn === 'B') { goRoom(); }
     if (btn === 'A') {
       switch (ctx.sel) {
         case 0: pickForMe(); break;
@@ -438,7 +457,7 @@ function press(btn) {
     const n = ctx.rows.length;
     if (btn === 'U') ctx.sel = (ctx.sel + n - 1) % n; if (btn === 'D') ctx.sel = (ctx.sel + 1) % n;
     if (btn === 'A') { topicsSel = ctx.sel; openTopic(ctx.rows[ctx.sel]); }
-    if (btn === 'B') { screen = 'room'; ctx = {}; }
+    if (btn === 'B') { goRoom(); }
     return;
   }
   if (screen === 'library') {
@@ -453,7 +472,7 @@ function press(btn) {
     if (btn === 'U') { if (ctx.relSel > 0) ctx.relSel--; else if (ctx.relSel === 0) ctx.relSel = -1; else ctx.scroll = Math.max(0, ctx.scroll - 3); }
     if (btn === 'D') { if (ctx.scroll < ctx.maxScroll) ctx.scroll = Math.min(ctx.maxScroll, ctx.scroll + 3); else if (ctx.rel.length && ctx.relSel + 1 < ctx.rel.length) ctx.relSel++; }
     if (btn === 'A' && ctx.relSel >= 0) { const r = articleById(ctx.rel[ctx.relSel]); if (r) openReader(r); }
-    if (btn === 'B') { if (libReturn) { screen = 'library'; ctx = libReturn; libReturn = null; } else { screen = 'room'; ctx = { happyUntil: ctx.happyUntil }; } }
+    if (btn === 'B') { if (libReturn) { screen = 'library'; ctx = libReturn; libReturn = null; } else goRoom({ happyUntil: ctx.happyUntil }); }
     return;
   }
   if (screen === 'search') {
@@ -463,7 +482,7 @@ function press(btn) {
       if (btn === 'U') { if (ctx.cur >= 9) ctx.cur -= 9; }
       if (btn === 'D') { if (ctx.cur + 9 < LETTERS.length) ctx.cur += 9; else if (ctx.res.length) { ctx.inList = true; ctx.sel = 0; } }
       if (btn === 'A' && ctx.q.length < 12) ctx.q += LETTERS[ctx.cur];
-      if (btn === 'B') { if (ctx.q) ctx.q = ctx.q.slice(0, -1); else { screen = 'room'; ctx = {}; } }
+      if (btn === 'B') { if (ctx.q) ctx.q = ctx.q.slice(0, -1); else { goRoom(); } }
     } else {
       if (btn === 'U') { if (ctx.sel > 0) ctx.sel--; else ctx.inList = false; }
       if (btn === 'D') ctx.sel = Math.min(ctx.res.length - 1, ctx.sel + 1);
@@ -481,7 +500,7 @@ function press(btn) {
         if (opts[i]) S.equipped[r.slot] = opts[i]; else delete S.equipped[r.slot]; save();
       }
     }
-    if (btn === 'B') { screen = 'room'; ctx = {}; }
+    if (btn === 'B') { goRoom(); }
     return;
   }
   if (screen === 'station') {
@@ -490,10 +509,10 @@ function press(btn) {
     if (btn === 'A') {
       togglePack(rows[ctx.sel].p);
     }
-    if (btn === 'B') { screen = 'room'; ctx = {}; }
+    if (btn === 'B') { goRoom(); }
     return;
   }
-  if (screen === 'stats') { if (btn === 'B' || btn === 'A') { screen = 'room'; ctx = {}; } return; }
+  if (screen === 'stats') { if (btn === 'B' || btn === 'A') { goRoom(); } return; }
 }
 // Install or remove a pack, with the device's limits (8 packs, 2.4 MB). Used by the Packs screen and the side panel.
 function togglePack(p) {
@@ -511,18 +530,18 @@ function updateCatalog() {
   el.innerHTML = `<div class="catbar"><span>${S.installed.length} of ${MAX_PACKS} packs, ${Math.round(used / 1024)} of ${Math.round(FLASH_BUDGET / 1024)} KB flash</span></div>` +
     packs.map(p => { const on = S.installed.includes(p.name); return `<label class="pack ${on ? 'on' : ''}"><input type="checkbox" data-pack="${p.name.replace(/"/g, '&quot;')}" ${on ? 'checked' : ''} ${p.locked ? 'disabled' : ''}> <span class="pn">${p.name}</span> <span class="pm">${p.articles.length} articles, ${Math.round(packBytes(p) / 1024)} KB</span></label>`; }).join('');
 }
-// Library is two levels: topics (row 0 = everything), then that topic's articles by title. Same as the firmware.
+// Library is two levels: packs (row 0 = everything), then that pack's articles by title. Same as the firmware.
 let topicsSel = 0;
 function openLibrary() {
   const all = allArticles(); if (!all.length) { screen = 'nopacks'; ctx = {}; return; }
-  const rows = [null, ...BUCKETS.filter(b => all.some(a => a.bucket === b))];
+  const rows = [null, ...installedPacks().filter(p => p.articles.length).map(p => p.name)];
   screen = 'topics'; ctx = { rows, sel: Math.min(topicsSel, rows.length - 1) };
 }
 function openTopic(b) {
-  const items = allArticles().filter(a => b === null || a.bucket === b).sort((x, y) => x.title.localeCompare(y.title));
+  const items = allArticles().filter(a => b === null || a.pack === b).sort((x, y) => x.title.localeCompare(y.title));
   screen = 'library'; ctx = { items, sel: 0, bucket: b };
 }
-function topicLabel(b) { return b === null ? 'Everything' : b[0].toUpperCase() + b.slice(1); }
+function topicLabel(b) { return b === null ? 'Everything' : b; }
 
 // ---------- host page glue ----------
 function updatePanel() {
@@ -593,4 +612,4 @@ function bindTuning() {
   });
 }
 if (typeof document !== 'undefined' && document.getElementById('lcd')) main();
-if (typeof module !== 'undefined') module.exports = { press, qualifyRead, DECOR, SLOTS, BUCKETS, loadAssets, get S() { return S; }, set S(v) { S = v; }, get screen() { return screen; }, allArticles, flashUsed, DEFAULT_STATE, openReader, draw, wrap };
+if (typeof module !== 'undefined') module.exports = { press, qualifyRead, DECOR, SLOTS, BUCKETS, loadAssets, get S() { return S; }, set S(v) { S = v; }, get screen() { return screen; }, get ctx() { return ctx; }, SAY, allArticles, flashUsed, DEFAULT_STATE, openReader, draw, wrap };

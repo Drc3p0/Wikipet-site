@@ -3,144 +3,144 @@
   "file": "ancient_worlds.wpk",
   "name": "Ancient worlds",
   "articles": 53,
-  "bytes": 155338,
+  "bytes": 153839,
   "locked": false,
-  "sha256": "0b3d60403ec72e7ba73b9e20a309c374c83afb876ba87b0997f7958159b732b2"
+  "sha256": "5d8c76f89d173ba5cd9731efb061e54f2c6268f49af18693907f01750475cf3f"
  },
  {
   "file": "animal_kingdom.wpk",
   "name": "Animal kingdom",
   "articles": 65,
-  "bytes": 179887,
+  "bytes": 178681,
   "locked": false,
-  "sha256": "30b9ba6fc7d774c68521060402a10ae3165a4b7c6bcb872d02b7f548d550197c"
+  "sha256": "62a76f2da68a266ed3eb77b0f5864491e0b52b8153e08e2587cae36ae5c8212c"
  },
  {
   "file": "animal_tales.wpk",
   "name": "Animal tales",
   "articles": 59,
-  "bytes": 201363,
+  "bytes": 200332,
   "locked": false,
-  "sha256": "cc25900bf14c28adef9d973d8537088aa73fbcdc5944c103996f645540525aa4"
+  "sha256": "8e1b7e618d4c20b4a749459854cc03fea7ed9191991dc0c12106b6979c1df12a"
  },
  {
   "file": "core_pack.wpk",
   "name": "Core pack",
   "articles": 18,
-  "bytes": 15709,
+  "bytes": 15570,
   "locked": true,
-  "sha256": "7ef469a3a04243397fe005495091c0c6ba1a140690840c33db4c805b6b63cd95"
+  "sha256": "dd4a08ab3fd291de1e46bfaf818265b78a145d4f5ac4bb25bb259fbfb71fdf93"
  },
  {
   "file": "dinosaurs.wpk",
   "name": "Dinosaurs",
   "articles": 38,
-  "bytes": 103210,
+  "bytes": 102262,
   "locked": false,
-  "sha256": "fb82fa278b03b70e77ebf4ac2be4ea537c1dc6bc4fefaf41cb1c46d0f5a9d690"
+  "sha256": "e4fc626b9cc94e5913e0ba5c9c07ec814266f2e996e55e506a60be71e18ea280"
  },
  {
   "file": "how_things_work.wpk",
   "name": "How things work",
   "articles": 56,
-  "bytes": 169714,
+  "bytes": 168661,
   "locked": false,
-  "sha256": "ba5914d2aa6ded82a852ac1d67af3e91ad1f20a16e800d69db9c94f65f4fc0ed"
+  "sha256": "c61b0ec6baf63dfad1d92e4f06d9d948e06dabe0e79720acebac96a04d1fe5e8"
  },
  {
   "file": "odd_art_and_fun.wpk",
   "name": "Odd art and fun",
   "articles": 44,
-  "bytes": 168227,
+  "bytes": 167273,
   "locked": false,
-  "sha256": "02aaa0920e2bcfd95e0804f88acab0641525b9aaaa686896b58d3e79298aceb5"
+  "sha256": "b542582efe7afe5c3300ac5a980ca75be83034a76d3730f9d3023f727f9a259c"
  },
  {
   "file": "odd_history.wpk",
   "name": "Odd history",
   "articles": 34,
-  "bytes": 161704,
+  "bytes": 160105,
   "locked": false,
-  "sha256": "ae6bb8d8cf8c09132fdc93f8a32bde7dc665f9b531f5ec1c626cd7eeecf38197"
+  "sha256": "f120b6f080ca25a43e3175f5082c67e5025cd52e315bc20b21eb5a15fe3d67ee"
  },
  {
   "file": "odd_science.wpk",
   "name": "Odd science",
   "articles": 65,
-  "bytes": 246341,
+  "bytes": 245075,
   "locked": false,
-  "sha256": "a54a5d6aa7856c79a964a23bee8d4b8c8fe70791b773d3dc1358728da8c58fe8"
+  "sha256": "266bc43c9713a29acd9d4903f927efcf64bd79ac07f1f90e513f9cf37bcb2614"
  },
  {
   "file": "planet_earth.wpk",
   "name": "Planet Earth",
   "articles": 49,
-  "bytes": 137906,
+  "bytes": 136337,
   "locked": false,
-  "sha256": "cf39041a989894b570182089cf6f260d8abe277aa26d6a6277e2c1d2a5ed4203"
+  "sha256": "c306da32e886d6c572df309585eebfe4e3c26d5d02fbd1bae12de2ace732bfe1"
  },
  {
   "file": "sky_and_earth.wpk",
   "name": "Sky and Earth",
   "articles": 9,
-  "bytes": 8738,
+  "bytes": 8397,
   "locked": false,
-  "sha256": "84f652350b2aa12a3bb352aa68a56591cff9a1f69b7fbc3f2e332ff998c45e6d"
+  "sha256": "5eeb9a8298523e1c13af70696cd1d22cb4cfcea15c4078d206878e1d942560cb"
  },
  {
   "file": "sound_and_sport.wpk",
   "name": "Sound and Sport",
   "articles": 10,
-  "bytes": 7023,
+  "bytes": 6546,
   "locked": false,
-  "sha256": "d972aed3169e5675651dd5e471954b617b4fea2a05453ca24945544a7bd040b6"
+  "sha256": "1c4e07f92b2c146a40175583b6f93123ab7eabd5d89661e4089377f1ff6ce56f"
  },
  {
   "file": "space_and_stars.wpk",
   "name": "Space and stars",
   "articles": 52,
-  "bytes": 138419,
+  "bytes": 137623,
   "locked": false,
-  "sha256": "dbecd063f51ede968ef5f19776039e1403f9dbb4b9390104654351f54152901c"
+  "sha256": "85eec8b29efe3f4a398bd1b75c494cc292294159a6006ba4b8227dff6d51cb47"
  },
  {
   "file": "strange_places.wpk",
   "name": "Strange places",
   "articles": 46,
-  "bytes": 157303,
+  "bytes": 156688,
   "locked": false,
-  "sha256": "f997e3134a36327e52aa3e37a57bba2de262781f12351f4c8deb95e9d76e69ca"
+  "sha256": "d8fa5948eed6859841f2ff8b4906f306abddfed1f29071575d7e19f6f63844a5"
  },
  {
   "file": "strange_science.wpk",
   "name": "Strange science",
   "articles": 34,
-  "bytes": 107053,
+  "bytes": 106200,
   "locked": false,
-  "sha256": "87a94f4aa77143bbff30c7a9b09e584c46e991a7020ff43cf7d0d2a95c5f72fb"
+  "sha256": "934d5085b273f46feb099076ff9c1fe2678747f87df4debd9264bc3643a0081f"
  },
  {
   "file": "unsolved_mysteries.wpk",
   "name": "Unsolved mysteries",
   "articles": 85,
-  "bytes": 419029,
+  "bytes": 414864,
   "locked": false,
-  "sha256": "c0063f31aa37c286afd8ac13404e1c459d2488045286f762eaa7540cf4fe24ed"
+  "sha256": "9b6574faa3669ccebf97b430d5a14fb531089a9752d582b31f349b2b9f0c0dc7"
  },
  {
   "file": "weird_numbers.wpk",
   "name": "Weird numbers and days",
   "articles": 43,
-  "bytes": 134264,
+  "bytes": 133411,
   "locked": false,
-  "sha256": "de2da8fa38986448509bf5e1d2972f1415afc5798e566b1dc30dcaf8f498b274"
+  "sha256": "950446e5805617d2910686a47dec076c007d86bad6cd1b63484f6721c61f5c86"
  },
  {
   "file": "your_weird_brain.wpk",
   "name": "Your weird brain",
   "articles": 22,
-  "bytes": 79859,
+  "bytes": 79444,
   "locked": false,
-  "sha256": "c187fd0cd99cd1df61ec62d1324ae74eb1617f84094db1c6611e129ba031a746"
+  "sha256": "62b1e2c006b246045418f268ba30e8ef853d5dc413f5dd61c3efb728d80f3579"
  }
 ]
