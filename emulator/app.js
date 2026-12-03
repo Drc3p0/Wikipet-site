@@ -60,7 +60,7 @@ const DEFAULT_STATE = () => ({
   readIds: {}, dayKey: '', dayReads: 0, totalReads: 0,
   unlocked: [],                    // 'bucket:tier'
   equipped: {},                    // slot -> 'bucket:tier'
-  installed: ['Core pack', 'Dinosaurs', 'Space and stars'].filter(n => PACKS_BUILTIN.some(p => p.name === n)),   // starter set; the rest install from Packs
+  installed: ['Core pack'],   // the rest install from the Packs screen or the side panel
   lastRead: {},                    // packName -> ts (LRU)
   started: Date.now(),
 });
@@ -356,7 +356,7 @@ function drawHatch() {
     if (ctx.row === i) rect(0, y, W, LINE_H, PAL.hi);
     text(k, MARGIN + 4, y, PAL.dim); text('< ' + v + ' >', W - MARGIN - 4, y, PAL.ink, 'right');
   });
-  text('up/down row, left/right change', W / 2, 232, PAL.dim, 'center');
+  text('<> change   ^v row', W / 2, 232, PAL.dim, 'center');
   footer('A hatch!');
 }
 const NAMES = ['Pip', 'Mochi', 'Bramble', 'Nova', 'Tofu', 'Zed', 'Wren', 'Biscuit', 'Juniper', 'Quill'];
@@ -477,27 +477,35 @@ function press(btn) {
     const rows = stationRows(), n = rows.length;
     if (btn === 'U') ctx.sel = (ctx.sel + n - 1) % n; if (btn === 'D') ctx.sel = (ctx.sel + 1) % n;
     if (btn === 'A') {
-      const r = rows[ctx.sel];
-      if (r.p.locked) showToast('Core pack stays installed');
-      else if (r.on) { S.installed = S.installed.filter(x => x !== r.p.name); showToast('Removed ' + r.p.name); }
-      else if (flashUsed() + packBytes(r.p) > FLASH_BUDGET) {
-        // evict least recently read, non-locked pack
-        const cand = installedPacks().filter(p => !p.locked).sort((a, b) => (S.lastRead[a.name] || 0) - (S.lastRead[b.name] || 0))[0];
-        if (cand) { S.installed = S.installed.filter(x => x !== cand.name); showToast('Flash full: dropped ' + cand.name, 2500); }
-        if (S.installed.length >= MAX_PACKS) showToast('Max ' + MAX_PACKS + ' packs: remove one'); else if (flashUsed() + packBytes(r.p) <= FLASH_BUDGET) S.installed.push(r.p.name); else showToast('Pack too big for flash');
-      } else { S.installed.push(r.p.name); showToast('Installed ' + r.p.name); }
-      save();
+      togglePack(rows[ctx.sel].p);
     }
     if (btn === 'B') { screen = 'room'; ctx = {}; }
     return;
   }
   if (screen === 'stats') { if (btn === 'B' || btn === 'A') { screen = 'room'; ctx = {}; } return; }
 }
+// Install or remove a pack, with the device's limits (8 packs, 2.4 MB). Used by the Packs screen and the side panel.
+function togglePack(p) {
+  const on = S.installed.includes(p.name);
+  if (p.locked) { showToast('Core pack stays installed'); return; }
+  if (on) { S.installed = S.installed.filter(x => x !== p.name); showToast('Removed ' + p.name); }
+  else if (S.installed.length >= MAX_PACKS) showToast('Max ' + MAX_PACKS + ' packs: remove one');
+  else if (flashUsed() + packBytes(p) > FLASH_BUDGET) showToast('Flash full: remove a pack');
+  else { S.installed.push(p.name); showToast('Installed ' + p.name); }
+  save(); updateCatalog();
+}
+function updateCatalog() {
+  const el = document.getElementById('catalog'); if (!el) return;
+  const used = flashUsed();
+  el.innerHTML = `<div class="catbar"><span>${S.installed.length} of ${MAX_PACKS} packs, ${Math.round(used / 1024)} of ${Math.round(FLASH_BUDGET / 1024)} KB flash</span></div>` +
+    packs.map(p => { const on = S.installed.includes(p.name); return `<label class="pack ${on ? 'on' : ''}"><input type="checkbox" data-pack="${p.name.replace(/"/g, '&quot;')}" ${on ? 'checked' : ''} ${p.locked ? 'disabled' : ''}> <span class="pn">${p.name}</span> <span class="pm">${p.articles.length} articles, ${Math.round(packBytes(p) / 1024)} KB</span></label>`; }).join('');
+}
 function openLibrary() { screen = 'library'; ctx = { items: allArticles().sort((a, b) => a.title.localeCompare(b.title)), sel: 0 }; }
 
 // ---------- host page glue ----------
 function updatePanel() {
   const el = document.getElementById('panel'); if (!el) return;
+  if (updatePanel.n !== S.installed.length) { updatePanel.n = S.installed.length; updateCatalog(); }
   const used = flashUsed();
   el.innerHTML = `<b>Device state</b><br>screen: ${screen}<br>food: ${S.hunger}/${HUNGER_MAX}<br>reads: ${S.totalReads} (today ${S.dayReads}/${DAILY_CAP})<br>unlocked: ${S.unlocked.length}<br>packs: ${S.installed.join(', ')}<br>flash: ${(used / 1024).toFixed(0)} KB of ${(FLASH_BUDGET / 1024).toFixed(0)} KB<br><br><b>Counters</b><br>` +
     BUCKETS.filter(b => S.counters[b]).map(b => `${b}: ${S.counters[b]}`).join('<br>');
@@ -509,6 +517,8 @@ function bindButtons() {
   });
   const map = { ArrowUp: 'U', ArrowDown: 'D', ArrowLeft: 'L', ArrowRight: 'R', z: 'A', Z: 'A', Enter: 'A', x: 'B', X: 'B', Escape: 'B', Backspace: 'B' };
   window.addEventListener('keydown', e => { const k = map[e.key]; if (k) { e.preventDefault(); press(k); } });
+  const cat = document.getElementById('catalog');
+  if (cat) cat.addEventListener('change', e => { const n = e.target.dataset.pack; const p = packs.find(x => x.name === n); if (p) togglePack(p); });
   document.getElementById('packfile').addEventListener('change', e => {
     const f = e.target.files[0]; if (!f) return;
     const r = new FileReader(); r.onload = () => {
@@ -516,7 +526,7 @@ function bindButtons() {
       catch (err) { showToast('Not a pack file'); }
     }; r.readAsText(f);
   });
-  document.getElementById('reset').addEventListener('click', () => { try { localStorage.removeItem('wikipet'); } catch (e) {} S = DEFAULT_STATE(); screen = 'boot'; ctx = {}; });
+  document.getElementById('reset').addEventListener('click', () => { try { localStorage.removeItem('wikipet'); } catch (e) {} S = DEFAULT_STATE(); screen = 'hatch'; ctx = { row: 0, pet: { name: NAMES[0], species: 0, colour: 0 } }; updateCatalog(); });
   document.getElementById('starve').addEventListener('click', () => { S.hunger = Math.max(0, S.hunger - 3); save(); });
 }
 async function main() {
@@ -525,8 +535,8 @@ async function main() {
   load(); bindButtons();
   if (S.pet && S.pet.species === undefined) S.pet = { name: S.pet.name, species: 0, colour: 0 };   // pets saved by the old emulator
   for (const k of Object.keys(S.equipped || {})) if (!SLOTS[k]) delete S.equipped[k];
-  if (S.pet) screen = 'boot';
-  bindTuning();
+  if (S.pet) screen = 'boot'; else { screen = 'hatch'; ctx = { row: 0, pet: { name: NAMES[0], species: 0, colour: 0 } }; }   // first visit: make your pet
+  bindTuning(); updateCatalog();
   setInterval(draw, 1000 / 30);
 }
 // ---------- tuning panel (dial in gameplay without editing code) ----------
