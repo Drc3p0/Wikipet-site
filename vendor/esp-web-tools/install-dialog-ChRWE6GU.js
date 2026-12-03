@@ -780,8 +780,7 @@ import{e as t,_ as e,o as i,i as s,x as r,a,n as o,t as n,m as l,b as d,E as c,c
       `}return[i,e]}_renderAskErase(){return["Erase device",r`
       <div slot="content">
         <div>
-          Do you want to erase the device before installing
-          ${this._manifest.name}? All data on the device will be lost.
+          Do you want to erase the device before installing           ${this._manifest.name}? Erasing deletes the pet, its progress and its collection. Leave this off to keep them; the firmware updates either way.
         </div>
         <label class="formfield">
           <ew-checkbox touch-target="wrapper" class="danger"></ew-checkbox>
@@ -813,15 +812,12 @@ import{e as t,_ as e,o as i,i as s,x as r,a,n as o,t as n,m as l,b as d,E as c,c
       `;else if(this._installConfirmed)if(this._installState&&"initializing"!==this._installState.state&&"preparing"!==this._installState.state)if("erasing"===this._installState.state)t="Installing",e=this._renderProgress("Erasing");else if("writing"===this._installState.state||"finished"===this._installState.state&&void 0===this._client){let i,s;t="Installing","finished"===this._installState.state?s="Wrapping up":this._installState.details.percentage<4?s="Installing":i=this._installState.details.percentage,e=this._renderProgress(r`
           ${s?r`${s}<br />`:""}
           <br />
-          This will take
-          ${"ESP8266"===this._installState.chipFamily?"a minute":"2 minutes"}.<br />
-          Keep this page visible for fastest installation.
+          Just a moment.<br />           Keep this page visible until it finishes.
         `,i)}else if("finished"===this._installState.state){t=void 0;const i=null!==this._client;e=r`
         <ewt-page-message
           slot="content"
           .icon=${"🎉"}
-          label="Installation complete!"
-        ></ewt-page-message>
+          label="Installation complete!"         ></ewt-page-message>         <div style="text-align:center;margin:8px 0 4px">Now close this window and click <b>Connect WikiPet</b> (Step 2) to add article packs.</div>
 
         <div slot="actions">
           <ew-text-button
@@ -849,7 +845,7 @@ import{e as t,_ as e,o as i,i as s,x as r,a,n as o,t as n,m as l,b as d,E as c,c
                   ${this._info.firmware}&nbsp;${this._info.version}.<br /><br />`:""}
           Do you want to ${s}
           ${this._manifest.name}&nbsp;${this._manifest.version}?
-          ${this._installErase?r`<br /><br />All data on the device will be erased.`:""}
+          ${this._installErase?r`<br /><br />The pet and its collection will be erased.`:r`<br /><br />The pet and its collection are kept.`}
         </div>
         <div slot="actions">
           <ew-text-button

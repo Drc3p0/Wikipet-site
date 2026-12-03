@@ -68,8 +68,9 @@ let S = DEFAULT_STATE();
 let packs = PACKS_BUILTIN.map(p => ({ ...p }));
 let userPacks = [];
 
-function save() { try { localStorage.setItem('wikipet', JSON.stringify(S)); } catch (e) {} }
-function load() { try { const j = localStorage.getItem('wikipet'); if (j) S = { ...DEFAULT_STATE(), ...JSON.parse(j) }; } catch (e) {} }
+// The emulator is a demo: every page load starts with a new pet, nothing is kept between visits.
+function save() {}
+function load() { S = DEFAULT_STATE(); }
 
 function installedPacks() { return [...packs, ...userPacks].filter(p => S.installed.includes(p.name)); }
 function allArticles() { return installedPacks().flatMap(p => p.articles.map(a => ({ ...a, pack: p.name }))); }
@@ -240,7 +241,9 @@ function drawList(title, items, sel, hint, render) {
   footer(hint);
 }
 
+let libReturn = null;   // library ctx to return to with B
 function openReader(a) {
+  if (screen !== 'library' && screen !== 'reader') libReturn = null;
   screen = 'reader';
   const lines = wrap(a.text, W - 2 * MARGIN - 6);
   const rel = [...new Set([...(a.links || []), ...allArticles().filter(x => x.bucket === a.bucket && x.id !== a.id).map(x => x.id)])].slice(0, 6);
@@ -376,7 +379,8 @@ function draw() {
     case 'hatch': drawHatch(); break;
     case 'room': drawRoom(); break;
     case 'menu': drawList('Menu', menuItems(), ctx.sel, 'A select   B back'); break;
-    case 'library': drawList('Library (' + ctx.items.length + ')', ctx.items, ctx.sel, 'A read   B back', (a, i, y) => { text((S.readIds[a.id] ? '* ' : '  ') + a.title, MARGIN, y, S.readIds[a.id] ? PAL.dim : PAL.ink); }); break;
+    case 'topics': drawList('Library', ctx.rows, ctx.sel, 'A open   B back', (b, i, y) => { const all = allArticles().filter(a => b === null || a.bucket === b); const rd = all.filter(a => S.readIds[a.id]).length; text(topicLabel(b).slice(0, 11), MARGIN + 6, y, rd === all.length ? PAL.dim : PAL.ink); text(rd + '/' + all.length, W - MARGIN - 4, y, PAL.dim, 'right'); }); break;
+    case 'library': drawList((ctx.bucket === null ? 'All' : topicLabel(ctx.bucket).slice(0, 12)) + ' (' + ctx.items.length + ')', ctx.items, ctx.sel, 'A read   B back', (a, i, y) => { text((S.readIds[a.id] ? '* ' : '  ') + a.title, MARGIN, y, S.readIds[a.id] ? PAL.dim : PAL.ink); }); break;
     case 'reader': drawReader(); break;
     case 'search': drawSearch(); break;
     case 'closet': drawCloset(); break;
@@ -430,19 +434,26 @@ function press(btn) {
     }
     return;
   }
+  if (screen === 'topics') {
+    const n = ctx.rows.length;
+    if (btn === 'U') ctx.sel = (ctx.sel + n - 1) % n; if (btn === 'D') ctx.sel = (ctx.sel + 1) % n;
+    if (btn === 'A') { topicsSel = ctx.sel; openTopic(ctx.rows[ctx.sel]); }
+    if (btn === 'B') { screen = 'room'; ctx = {}; }
+    return;
+  }
   if (screen === 'library') {
     const n = ctx.items.length;
     if (btn === 'U') ctx.sel = (ctx.sel + n - 1) % n; if (btn === 'D') ctx.sel = (ctx.sel + 1) % n;
     if (btn === 'L') ctx.sel = Math.max(0, ctx.sel - 8); if (btn === 'R') ctx.sel = Math.min(n - 1, ctx.sel + 8);
-    if (btn === 'B') { screen = 'room'; ctx = {}; }
-    if (btn === 'A' && n) openReader(ctx.items[ctx.sel]);
+    if (btn === 'B') openLibrary();
+    if (btn === 'A' && n) { libReturn = ctx; openReader(ctx.items[ctx.sel]); }
     return;
   }
   if (screen === 'reader') {
     if (btn === 'U') { if (ctx.relSel > 0) ctx.relSel--; else if (ctx.relSel === 0) ctx.relSel = -1; else ctx.scroll = Math.max(0, ctx.scroll - 3); }
     if (btn === 'D') { if (ctx.scroll < ctx.maxScroll) ctx.scroll = Math.min(ctx.maxScroll, ctx.scroll + 3); else if (ctx.rel.length && ctx.relSel + 1 < ctx.rel.length) ctx.relSel++; }
     if (btn === 'A' && ctx.relSel >= 0) { const r = articleById(ctx.rel[ctx.relSel]); if (r) openReader(r); }
-    if (btn === 'B') { screen = 'room'; ctx = { happyUntil: ctx.happyUntil }; }
+    if (btn === 'B') { if (libReturn) { screen = 'library'; ctx = libReturn; libReturn = null; } else { screen = 'room'; ctx = { happyUntil: ctx.happyUntil }; } }
     return;
   }
   if (screen === 'search') {
@@ -500,7 +511,18 @@ function updateCatalog() {
   el.innerHTML = `<div class="catbar"><span>${S.installed.length} of ${MAX_PACKS} packs, ${Math.round(used / 1024)} of ${Math.round(FLASH_BUDGET / 1024)} KB flash</span></div>` +
     packs.map(p => { const on = S.installed.includes(p.name); return `<label class="pack ${on ? 'on' : ''}"><input type="checkbox" data-pack="${p.name.replace(/"/g, '&quot;')}" ${on ? 'checked' : ''} ${p.locked ? 'disabled' : ''}> <span class="pn">${p.name}</span> <span class="pm">${p.articles.length} articles, ${Math.round(packBytes(p) / 1024)} KB</span></label>`; }).join('');
 }
-function openLibrary() { screen = 'library'; ctx = { items: allArticles().sort((a, b) => a.title.localeCompare(b.title)), sel: 0 }; }
+// Library is two levels: topics (row 0 = everything), then that topic's articles by title. Same as the firmware.
+let topicsSel = 0;
+function openLibrary() {
+  const all = allArticles(); if (!all.length) { screen = 'nopacks'; ctx = {}; return; }
+  const rows = [null, ...BUCKETS.filter(b => all.some(a => a.bucket === b))];
+  screen = 'topics'; ctx = { rows, sel: Math.min(topicsSel, rows.length - 1) };
+}
+function openTopic(b) {
+  const items = allArticles().filter(a => b === null || a.bucket === b).sort((x, y) => x.title.localeCompare(y.title));
+  screen = 'library'; ctx = { items, sel: 0, bucket: b };
+}
+function topicLabel(b) { return b === null ? 'Everything' : b[0].toUpperCase() + b.slice(1); }
 
 // ---------- host page glue ----------
 function updatePanel() {
@@ -536,6 +558,8 @@ async function main() {
   if (S.pet && S.pet.species === undefined) S.pet = { name: S.pet.name, species: 0, colour: 0 };   // pets saved by the old emulator
   for (const k of Object.keys(S.equipped || {})) if (!SLOTS[k]) delete S.equipped[k];
   if (S.pet) screen = 'boot'; else { screen = 'hatch'; ctx = { row: 0, pet: { name: NAMES[0], species: 0, colour: 0 } }; }   // first visit: make your pet
+  const embedded = typeof location !== 'undefined' && /[?&]embed=1/.test(location.search);
+  if (embedded) { const t = document.querySelector('details.tuning'); if (t) t.remove(); }
   bindTuning(); updateCatalog();
   setInterval(draw, 1000 / 30);
 }
@@ -556,16 +580,16 @@ function bindTuning() {
   const set = (k, v) => { if (k.startsWith('tier')) RULES.tiers[+k[4]] = v; else RULES[k] = v; };
   box.innerHTML = '<label class="tune"><input type="checkbox" id="demospeed" checked> Demo speed (20 s reads, food drops every 2 min)</label>' +
     fields.map(([k, label, min, max, step]) => `<label class="tune"><span>${label}</span><input type="number" data-rule="${k}" min="${min}" max="${max}" step="${step}" value="${get(k)}"></label>`).join('') +
-    '<div class="tunebtns"><button id="tune-reset" class="sm">Firmware values</button><button id="tune-copy" class="sm">Copy as wp_core.h lines</button></div><pre id="tune-out"></pre>';
+    '<div class="tunebtns"><button id="tune-reset" class="sm">Pet defaults</button><button id="tune-send" class="sm">Use these on a real pet</button></div><p id="tune-out"><small></small></p>';
   const refresh = () => { box.querySelectorAll('input[data-rule]').forEach(i => { i.value = get(i.dataset.rule); }); };
   box.addEventListener('input', e => { const k = e.target.dataset.rule; if (k) { const v = +e.target.value; if (!isNaN(v) && v > 0) set(k, v); } });
   document.getElementById('demospeed').addEventListener('change', e => { DEMO_SPEED = e.target.checked; });
   document.getElementById('tune-reset').addEventListener('click', () => { Object.assign(RULES, RULES_FIRMWARE, { tiers: [...RULES_FIRMWARE.tiers] }); refresh(); });
-  document.getElementById('tune-copy').addEventListener('click', () => {
-    const t = RULES.tiers;
-    const out = `#define WP_READ_QUALIFY_MS ${RULES.readSeconds * 1000}\n#define WP_READ_QUALIFY_SCROLL ${RULES.readScroll}\n#define WP_FOOD_PER_READ ${RULES.foodPerRead}\n#define WP_HUNGER_DECAY_S ${RULES.decayMinutes * 60}\n#define WP_DAILY_CAP ${RULES.dailyCap}\n// TIERS in wp_ui.cpp qualify_read(): {${t[0]}, ${t[1]}, ${t[2]}}`;
-    document.getElementById('tune-out').textContent = out;
-    if (navigator.clipboard) navigator.clipboard.writeText(out).catch(() => {});
+  document.getElementById('tune-send').addEventListener('click', () => {
+    // hand the eight numbers to the loader page's Gameplay rules box (same order as the pet's RULES command)
+    const t = RULES.tiers; const v = [RULES.readSeconds, RULES.readScroll, RULES.foodPerRead, RULES.decayMinutes, RULES.dailyCap, t[0], t[1], t[2]];
+    window.open('../#rules=' + v.join(','), '_blank');
+    document.getElementById('tune-out').innerHTML = '<small>Opened the Loader with these rules filled in. There: connect the pet, then Send to pet.</small>';
   });
 }
 if (typeof document !== 'undefined' && document.getElementById('lcd')) main();

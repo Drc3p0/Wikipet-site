@@ -10,7 +10,7 @@
   header { background:var(--nav); color:#f4efe6; padding:14px 20px; display:flex; align-items:center; gap:16px; }
   header h1 { margin:0; font-size:20px; } header .st { margin-left:auto; font-size:13px; opacity:.85 }
   .topnav a { color:#f4efe6; text-decoration:none; margin-right:14px; opacity:.75 } .topnav a.on, .topnav a:hover { opacity:1; border-bottom:2px solid var(--hi) }
-  .emu { grid-column:1/-1 } .emu iframe { width:100%; height:720px; border:0; border-radius:8px; background:#2a2834 }
+  .emu { grid-column:1/-1 } .emu iframe { width:100%; height:980px; border:0; border-radius:8px; background:#2a2834 }
   main { max-width: 900px; margin: 0 auto; padding: 20px; display:grid; grid-template-columns: 1fr 1fr; gap:20px; }
   section { background:#fff; border:2px solid var(--nav); border-radius:10px; padding:14px; }
   h2 { margin:0 0 10px; font-size:16px; }
@@ -23,6 +23,7 @@
   .warn { background:#fff3cd; border:1px solid #ffd166; padding:10px; border-radius:8px; grid-column:1/-1 }
   .tag { font-size:11px; background:#eee; border-radius:4px; padding:1px 5px; color:var(--dim) }
   @media (max-width:700px){ main { grid-template-columns:1fr } }
+  .rules .rule { display:flex; justify-content:space-between; align-items:center; gap:8px; margin:4px 0; font-size:13px } .rules input { width:72px }
 </style>
 </head>
 <body>
@@ -35,7 +36,7 @@
 <main>
   <section style="grid-column:1/-1">
     <h2>Step 1: firmware (new or blank XIAO only)</h2>
-    <p style="font-size:13px;color:var(--dim)">Skip this if the pet already shows a screen. Otherwise flash the WikiPet firmware here first. The right image for your chip (ESP32-C3, S3 or C6) is picked automatically. After flashing, click Connect WikiPet and install packs.</p>
+    <p style="font-size:13px;color:var(--dim)">Skip this if the pet already shows a screen. Otherwise flash the WikiPet firmware here first; it comes with the Core pack built in, so the pet works right away. Flashing again later (a firmware update) keeps the pet, its progress and its collection as long as you leave <b>Erase device</b> unticked. Loading packs never touches them. The right image for your chip (ESP32-C3, S3 or C6) is picked automatically. After flashing, click Connect WikiPet and install packs.</p>
     <script type="module" src="vendor/esp-web-tools/install-button.js"></script>
     <esp-web-install-button manifest="manifest.json"><button slot="activate" class="sm">Flash firmware</button><span slot="unsupported" style="font-size:12px;color:var(--dim)">Flashing needs Chrome or Edge on a computer.</span><span slot="not-allowed" style="font-size:12px;color:var(--dim)">Flashing needs HTTPS.</span></esp-web-install-button>
   </section>
@@ -56,11 +57,16 @@
     <h2>Pet</h2>
     <div id="pet" style="font-size:13px;color:var(--dim)">connect to see the pet</div>
     <p><button id="settime" class="sm" disabled>Sync clock</button> <button id="reset" class="sm" disabled>Reset pet (wipes progress)</button></p>
+    <details id="rulesbox"><summary>Gameplay rules (optional)</summary>
+      <p style="font-size:13px;color:var(--dim)">How the pet plays: when a read counts, how fast it gets hungry, how many reads unlock each decoration. Change the numbers and click Send to pet; they are kept on the pet through pack loads and firmware updates. Try them in the emulator first: its Tuning panel has a button that fills this box in.</p>
+      <div id="rules" class="rules"></div>
+      <p><button id="rulesend" class="sm" disabled>Send to pet</button> <button id="rulesdefault" class="sm" disabled>Pet defaults</button> <span id="rulesmsg" style="font-size:13px;color:var(--dim)"></span></p>
+    </details>
   </section>
   <section class="emu">
     <h2>Try it first: the emulator</h2>
     <p style="font-size:13px;color:var(--dim)">The same pet, in the browser, with the same packs. Arrow keys are the D-pad, Z is A, X is B. Open it full size at <a href="emulator/">emulator/</a>.</p>
-    <iframe src="emulator/" title="WikiPet emulator" loading="lazy"></iframe>
+    <iframe src="emulator/?embed=1" title="WikiPet emulator" loading="lazy"></iframe>
   </section>
   <pre id="log"></pre>
 </main>
@@ -74,6 +80,9 @@
 //   TIME <epoch>        -> OK
 //   STAT                -> JSON line
 //   RESET               -> OK
+//   RULES?              -> RULES <read s> <scroll %> <food> <decay min> <daily cap> <t1> <t2> <t3>
+//   RULES <8 numbers>   -> OK | ERR bad rules      (stored on the pet, survives reflash)
+//   RULES RESET         -> OK (built-in defaults)
 // ------------------------------------------------------------------
 const $ = s => document.querySelector(s);
 const log = (...a) => { const el = $('#log'); el.textContent += a.join(' ') + '\n'; el.scrollTop = el.scrollHeight; };
@@ -110,8 +119,9 @@ async function connect() {
     const hello = await cmd('WP?');
     if (!hello.startsWith('WP OK')) throw new Error('not a WikiPet: ' + hello);
     $('#status').textContent = 'connected'; $('#devinfo').textContent = hello.replace('WP OK ', '');
-    ['#settime', '#reset', '#ownput'].forEach(s => $(s).disabled = false);
+    ['#settime', '#reset', '#ownput', '#rulesend', '#rulesdefault'].forEach(s => $(s).disabled = false);
     await send('TIME ' + Math.floor(Date.now() / 1000)); await nextLine();
+    try { const r = await cmd('RULES?'); if (r.startsWith('RULES ')) { fillRules(r.slice(6).trim().split(/\s+/).map(Number)); $('#rulesmsg').textContent = 'these are the rules on the pet'; } } catch (e) {}
     await refresh();
   } catch (e) { log('connect failed: ' + e.message); $('#status').textContent = 'not connected'; }
 }
@@ -157,11 +167,21 @@ document.addEventListener('click', async e => {
   try {
     if (b.dataset.install !== undefined) { const p = catalog[+b.dataset.install]; b.disabled = true; const bytes = p.data ? Uint8Array.from(atob(p.data), c => c.charCodeAt(0)) : new Uint8Array(await (await fetch('packs/' + p.file)).arrayBuffer()); await putPack(p.file, bytes); await refresh(); }   // p.data: pack inlined as base64 (preview copy)
     if (b.dataset.rm) { if (!confirm('Remove ' + b.dataset.rm + ' from the pet?')) return; log(await cmd('RM ' + b.dataset.rm)); await refresh(); }
+    if (b.id === 'rulesend') { const v = readRules(); const r = await cmd('RULES ' + v.join(' ')); $('#rulesmsg').textContent = r === 'OK' ? 'saved on the pet' : r; log('rules: ' + r); }
+    if (b.id === 'rulesdefault') { const r = await cmd('RULES RESET'); const q = await cmd('RULES?'); if (q.startsWith('RULES ')) fillRules(q.slice(6).trim().split(/\s+/).map(Number)); $('#rulesmsg').textContent = 'pet defaults restored'; log('rules: ' + r); }
     if (b.id === 'settime') { log('clock: ' + await cmd('TIME ' + Math.floor(Date.now() / 1000))); }
     if (b.id === 'reset') { if (confirm('Really reset the pet? Progress and decorations are wiped.')) { log('reset: ' + await cmd('RESET')); await refresh(); } }
     if (b.id === 'ownput') { const f = $('#ownfile').files[0]; if (!f) return; const bytes = new Uint8Array(await f.arrayBuffer()); if (String.fromCharCode(...bytes.subarray(0, 4)) !== 'WPK1') throw new Error('not a .wpk pack'); await putPack(f.name, bytes); await refresh(); }
   } catch (err) { log('error: ' + err.message); $('#status').textContent = 'connected'; }
 });
+// gameplay rules box: the eight numbers the pet stores (same order as the RULES command)
+const RULE_FIELDS = [['Seconds on an article before it counts', 5, 600], ['Or % scrolled before it counts', 10, 100], ['Food per article', 1, 10], ['Minutes per food point lost', 1, 10080], ['Reads per day that count toward decorations', 1, 100], ['Reads in a topic for its 1st decoration', 1, 500], ['2nd decoration', 2, 500], ['3rd decoration', 3, 500]];
+const RULE_DEFAULTS = [45, 60, 2, 180, 15, 3, 10, 25];
+function fillRules(v) { $('#rules').innerHTML = RULE_FIELDS.map(([l, mn, mx], i) => `<label class="rule"><span>${l}</span><input type="number" min="${mn}" max="${mx}" value="${v[i]}"></label>`).join(''); }
+function readRules() { return [...$('#rules').querySelectorAll('input')].map(i => +i.value); }
+fillRules(RULE_DEFAULTS);
+function rulesFromHash() { const m = location.hash.match(/rules=([\d,]+)/); if (!m) return; const v = m[1].split(',').map(Number); if (v.length === 8) { fillRules(v); $('#rulesbox').open = true; $('#rulesmsg').textContent = 'filled in from the emulator; connect a pet and click Send to pet'; $('#rulesbox').scrollIntoView(); } }
+rulesFromHash(); window.addEventListener('hashchange', rulesFromHash);
 $('#connect').addEventListener('click', connect);
 fetch('catalog.json').then(r => r.json()).then(j => { catalog = j; renderCatalog(); }).catch(() => log('catalog.json not found next to this page'));
 if ('serial' in navigator) navigator.serial.addEventListener('disconnect', () => { port = null; $('#status').textContent = 'disconnected'; });
